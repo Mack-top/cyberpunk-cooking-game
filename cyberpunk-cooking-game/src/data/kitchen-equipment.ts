@@ -1,409 +1,508 @@
-// 厨具系统 - 赛博朋克风格厨房设备
-export interface KitchenEquipment {
+// 厨房设备系统 - 赛博朋克厨房装备
+export interface Equipment {
   id: string;
   name: string;
-  type: "刀具" | "锅具" | "烤具" | "调料器" | "智能设备" | "特殊工具";
-  rarity: "普通" | "稀有" | "史诗" | "传说";
+  cyberName: string;
+  category: "刀具" | "锅具" | "调料器" | "加工设备" | "智能设备" | "特殊装备";
+  rarity: "普通" | "稀有" | "史诗" | "传说" | "神话";
   level: number;
   maxLevel: number;
-  description: string;
-  cyberpunkFeature: string;
+  basePrice: number;
+  upgradeCost: number;
   effects: {
-    accuracy: number;      // 精确度加成
-    speed: number;         // 速度加成
-    quality: number;       // 品质加成
-    specialBonus?: string; // 特殊加成
+    accuracyBonus: number;      // 精确度加成
+    speedBonus: number;         // 速度加成
+    qualityBonus: number;       // 品质加成
+    specialEffect?: string;     // 特殊效果
   };
-  upgradeRequirements: {
-    credits: number;
-    materials: Array<{
+  requirements: {
+    playerLevel: number;
+    prerequisiteEquipment?: string[];
+    materials?: Array<{
       name: string;
       amount: number;
     }>;
   };
-  unlockLevel: number;
-  price: number;
-  durability: number;
-  maxDurability: number;
+  durability: {
+    current: number;
+    max: number;
+    repairCost: number;
+  };
+  cyberEnhancements: {
+    aiAssistance: number;       // AI辅助等级
+    quantumStability: number;   // 量子稳定性
+    nanoTechnology: number;     // 纳米技术等级
+  };
+  description: string;
+  icon: string;
+  visualEffects: string[];     // 视觉特效
 }
 
-export const KITCHEN_EQUIPMENT: KitchenEquipment[] = [
-  // 刀具系列
+export const KITCHEN_EQUIPMENT: Equipment[] = [
+  // 刀具类
   {
-    id: "cyber_chef_knife",
-    name: "赛博主厨刀",
-    type: "刀具",
-    rarity: "稀有",
+    id: "basic_cyber_knife",
+    name: "基础赛博刀",
+    cyberName: "Cyber Blade α-1",
+    category: "刀具",
+    rarity: "普通",
     level: 1,
     maxLevel: 10,
-    description: "采用纳米碳纤维刀身，永不钝化，切割精度达到分子级别",
-    cyberpunkFeature: "智能切割引导系统，实时显示最佳切割路径",
+    basePrice: 500,
+    upgradeCost: 100,
     effects: {
-      accuracy: 15,
-      speed: 10,
-      quality: 8,
-      specialBonus: "切菜步骤精确度+20%"
+      accuracyBonus: 5,
+      speedBonus: 3,
+      qualityBonus: 2
     },
-    upgradeRequirements: {
-      credits: 500,
-      materials: [
-        { name: "纳米碳纤维", amount: 2 },
-        { name: "智能芯片", amount: 1 }
-      ]
+    requirements: {
+      playerLevel: 1
     },
-    unlockLevel: 3,
-    price: 1200,
-    durability: 100,
-    maxDurability: 100
+    durability: {
+      current: 100,
+      max: 100,
+      repairCost: 50
+    },
+    cyberEnhancements: {
+      aiAssistance: 1,
+      quantumStability: 2,
+      nanoTechnology: 1
+    },
+    description: "入门级的赛博刀具，配备基础的AI辅助切割系统",
+    icon: "🔪",
+    visualEffects: ["蓝色光刃", "切割轨迹"]
   },
 
   {
-    id: "quantum_santoku",
-    name: "量子三德刀",
-    type: "刀具",
-    rarity: "史诗",
-    level: 1,
-    maxLevel: 15,
-    description: "运用量子技术制造，可以同时处理多种食材",
-    cyberpunkFeature: "量子叠加切割，一刀多用，效率翻倍",
-    effects: {
-      accuracy: 25,
-      speed: 20,
-      quality: 15,
-      specialBonus: "可同时处理3种不同食材"
-    },
-    upgradeRequirements: {
-      credits: 1500,
-      materials: [
-        { name: "量子处理器", amount: 1 },
-        { name: "等离子钢材", amount: 3 }
-      ]
-    },
-    unlockLevel: 8,
-    price: 3500,
-    durability: 150,
-    maxDurability: 150
-  },
-
-  // 锅具系列
-  {
-    id: "plasma_wok",
-    name: "等离子炒锅",
-    type: "锅具",
-    rarity: "稀有",
-    level: 1,
-    maxLevel: 12,
-    description: "使用等离子加热技术，温度控制精确到0.1度",
-    cyberpunkFeature: "智能温控系统，自动调节火候，防止烧焦",
-    effects: {
-      accuracy: 20,
-      speed: 15,
-      quality: 12,
-      specialBonus: "火候步骤容错率+30%"
-    },
-    upgradeRequirements: {
-      credits: 800,
-      materials: [
-        { name: "等离子发生器", amount: 1 },
-        { name: "智能温控器", amount: 2 }
-      ]
-    },
-    unlockLevel: 5,
-    price: 2000,
-    durability: 120,
-    maxDurability: 120
-  },
-
-  {
-    id: "molecular_pressure_cooker",
-    name: "分子压力锅",
-    type: "锅具",
-    rarity: "史诗",
+    id: "quantum_precision_blade",
+    name: "量子精密刀",
+    cyberName: "Quantum Precision Blade Ω",
+    category: "刀具",
+    rarity: "传说",
     level: 1,
     maxLevel: 20,
-    description: "分子级别的压力控制，可以改变食材的分子结构",
-    cyberpunkFeature: "分子重组技术，创造全新口感和营养结构",
+    basePrice: 5000,
+    upgradeCost: 800,
     effects: {
-      accuracy: 30,
-      speed: 25,
-      quality: 20,
-      specialBonus: "解锁特殊分子料理技法"
+      accuracyBonus: 25,
+      speedBonus: 15,
+      qualityBonus: 20,
+      specialEffect: "量子切割：切菜步骤自动达到完美精度"
     },
-    upgradeRequirements: {
-      credits: 2500,
+    requirements: {
+      playerLevel: 15,
+      prerequisiteEquipment: ["basic_cyber_knife"],
       materials: [
-        { name: "分子操控器", amount: 1 },
-        { name: "高压合金", amount: 4 }
+        { name: "量子晶体", amount: 3 },
+        { name: "纳米钢材", amount: 5 }
       ]
     },
-    unlockLevel: 12,
-    price: 6000,
-    durability: 200,
-    maxDurability: 200
+    durability: {
+      current: 200,
+      max: 200,
+      repairCost: 300
+    },
+    cyberEnhancements: {
+      aiAssistance: 8,
+      quantumStability: 9,
+      nanoTechnology: 7
+    },
+    description: "使用量子技术的顶级刀具，能够在分子层面进行精确切割",
+    icon: "⚔️",
+    visualEffects: ["量子光环", "分子切割效果", "时空扭曲"]
   },
 
-  // 调料器系列
+  // 锅具类
   {
-    id: "nano_spice_dispenser",
-    name: "纳米调料分配器",
-    type: "调料器",
+    id: "nano_cooking_pot",
+    name: "纳米烹饪锅",
+    cyberName: "Nano Cooking Vessel β-3",
+    category: "锅具",
     rarity: "稀有",
-    level: 1,
-    maxLevel: 8,
-    description: "精确到纳米级的调料分配，确保每一粒调料都恰到好处",
-    cyberpunkFeature: "AI味觉分析系统，自动调配最佳口味比例",
-    effects: {
-      accuracy: 25,
-      speed: 8,
-      quality: 18,
-      specialBonus: "调味步骤精确度+35%"
-    },
-    upgradeRequirements: {
-      credits: 600,
-      materials: [
-        { name: "纳米分配器", amount: 2 },
-        { name: "味觉传感器", amount: 1 }
-      ]
-    },
-    unlockLevel: 4,
-    price: 1500,
-    durability: 80,
-    maxDurability: 80
-  },
-
-  // 智能设备系列
-  {
-    id: "holographic_recipe_projector",
-    name: "全息菜谱投影仪",
-    type: "智能设备",
-    rarity: "史诗",
-    level: 1,
-    maxLevel: 10,
-    description: "投影3D烹饪指导，实时显示每个步骤的最佳操作方式",
-    cyberpunkFeature: "AR增强现实指导，手把手教学模式",
-    effects: {
-      accuracy: 20,
-      speed: 30,
-      quality: 15,
-      specialBonus: "所有步骤容错率+25%"
-    },
-    upgradeRequirements: {
-      credits: 2000,
-      materials: [
-        { name: "全息投影器", amount: 1 },
-        { name: "AR处理芯片", amount: 2 }
-      ]
-    },
-    unlockLevel: 10,
-    price: 4500,
-    durability: 100,
-    maxDurability: 100
-  },
-
-  {
-    id: "ai_sous_chef_assistant",
-    name: "AI副厨助手",
-    type: "智能设备",
-    rarity: "传说",
-    level: 1,
-    maxLevel: 25,
-    description: "终极烹饪助手，拥有世界顶级厨师的所有技能和经验",
-    cyberpunkFeature: "集成全球美食数据库，实时学习和优化烹饪技巧",
-    effects: {
-      accuracy: 40,
-      speed: 35,
-      quality: 30,
-      specialBonus: "解锁所有高级烹饪技法，失败率-50%"
-    },
-    upgradeRequirements: {
-      credits: 5000,
-      materials: [
-        { name: "超级AI芯片", amount: 1 },
-        { name: "量子存储器", amount: 3 },
-        { name: "神经网络模块", amount: 2 }
-      ]
-    },
-    unlockLevel: 20,
-    price: 15000,
-    durability: 300,
-    maxDurability: 300
-  },
-
-  // 特殊工具系列
-  {
-    id: "time_dilation_timer",
-    name: "时间膨胀计时器",
-    type: "特殊工具",
-    rarity: "传说",
     level: 1,
     maxLevel: 15,
-    description: "操控时间流速，在关键时刻放慢时间，提高操作精确度",
-    cyberpunkFeature: "局部时空扭曲技术，关键时刻时间减速50%",
+    basePrice: 1200,
+    upgradeCost: 200,
     effects: {
-      accuracy: 50,
-      speed: -10,
-      quality: 25,
-      specialBonus: "紧急时刻自动触发时间减速"
+      accuracyBonus: 8,
+      speedBonus: 12,
+      qualityBonus: 15,
+      specialEffect: "温度自动调节：火候步骤容错率+50%"
     },
-    upgradeRequirements: {
-      credits: 8000,
+    requirements: {
+      playerLevel: 5
+    },
+    durability: {
+      current: 150,
+      max: 150,
+      repairCost: 120
+    },
+    cyberEnhancements: {
+      aiAssistance: 4,
+      quantumStability: 5,
+      nanoTechnology: 6
+    },
+    description: "配备纳米温控系统的智能烹饪锅，能够精确控制温度",
+    icon: "🍲",
+    visualEffects: ["温度显示", "纳米粒子", "热量可视化"]
+  },
+
+  // 调料器类
+  {
+    id: "precision_seasoner",
+    name: "精密调料器",
+    cyberName: "Precision Seasoning Unit",
+    category: "调料器",
+    rarity: "史诗",
+    level: 1,
+    maxLevel: 12,
+    basePrice: 2500,
+    upgradeCost: 400,
+    effects: {
+      accuracyBonus: 20,
+      speedBonus: 8,
+      qualityBonus: 18,
+      specialEffect: "分子调味：调味步骤品质+30%"
+    },
+    requirements: {
+      playerLevel: 10,
       materials: [
-        { name: "时空晶体", amount: 1 },
-        { name: "量子稳定器", amount: 2 }
+        { name: "精密传感器", amount: 2 },
+        { name: "调料数据库", amount: 1 }
       ]
     },
-    unlockLevel: 25,
-    price: 20000,
-    durability: 50,
-    maxDurability: 50
-  }
-];
-
-// 升级材料数据
-export interface UpgradeMaterial {
-  id: string;
-  name: string;
-  description: string;
-  rarity: "普通" | "稀有" | "史诗" | "传说";
-  sources: string[];
-  price: number;
-}
-
-export const UPGRADE_MATERIALS: UpgradeMaterial[] = [
-  {
-    id: "nano_carbon_fiber",
-    name: "纳米碳纤维",
-    description: "超强韧性的纳米材料，用于制造高级刀具",
-    rarity: "稀有",
-    sources: ["科技商店", "完成高难度菜谱", "每日任务奖励"],
-    price: 200
+    durability: {
+      current: 120,
+      max: 120,
+      repairCost: 200
+    },
+    cyberEnhancements: {
+      aiAssistance: 7,
+      quantumStability: 6,
+      nanoTechnology: 8
+    },
+    description: "能够在分子层面精确控制调料分配的高科技设备",
+    icon: "🧂",
+    visualEffects: ["分子流", "调料光谱", "精度指示器"]
   },
+
+  // 智能设备类
   {
-    id: "smart_chip",
-    name: "智能芯片",
-    description: "集成AI功能的微型芯片，提升设备智能化程度",
-    rarity: "稀有",
-    sources: ["黑市", "击败Boss", "特殊事件"],
-    price: 300
-  },
-  {
-    id: "quantum_processor",
-    name: "量子处理器",
-    description: "运用量子计算技术的超级处理器",
+    id: "ai_cooking_assistant",
+    name: "AI烹饪助手",
+    cyberName: "AI Culinary Assistant v3.0",
+    category: "智能设备",
     rarity: "史诗",
-    sources: ["企业渗透副本", "传说级菜谱奖励"],
-    price: 800
-  },
-  {
-    id: "plasma_steel",
-    name: "等离子钢材",
-    description: "经过等离子处理的超级合金",
-    rarity: "史诗",
-    sources: ["工业区探索", "Boss战奖励"],
-    price: 500
-  },
-  {
-    id: "spacetime_crystal",
-    name: "时空晶体",
-    description: "传说中能够操控时空的神秘晶体",
-    rarity: "传说",
-    sources: ["终极Boss", "传说级成就"],
-    price: 5000
-  }
-];
-
-// 厨具套装系统
-export interface EquipmentSet {
-  id: string;
-  name: string;
-  description: string;
-  equipmentIds: string[];
-  setBonuses: Array<{
-    requiredPieces: number;
-    bonus: string;
+    level: 1,
+    maxLevel: 25,
+    basePrice: 8000,
+    upgradeCost: 1000,
     effects: {
-      accuracy?: number;
-      speed?: number;
-      quality?: number;
-      specialBonus?: string;
-    };
-  }>;
-}
-
-export const EQUIPMENT_SETS: EquipmentSet[] = [
-  {
-    id: "cyber_chef_master_set",
-    name: "赛博主厨大师套装",
-    description: "专业厨师的终极装备组合",
-    equipmentIds: ["cyber_chef_knife", "plasma_wok", "nano_spice_dispenser"],
-    setBonuses: [
-      {
-        requiredPieces: 2,
-        bonus: "烹饪速度+20%",
-        effects: { speed: 20 }
-      },
-      {
-        requiredPieces: 3,
-        bonus: "所有菜谱品质+1级，解锁特殊烹饪动画",
-        effects: { quality: 25, specialBonus: "品质等级提升" }
-      }
-    ]
+      accuracyBonus: 15,
+      speedBonus: 20,
+      qualityBonus: 25,
+      specialEffect: "智能预测：提前显示最佳操作时机"
+    },
+    requirements: {
+      playerLevel: 12,
+      materials: [
+        { name: "AI核心芯片", amount: 1 },
+        { name: "学习数据库", amount: 3 }
+      ]
+    },
+    durability: {
+      current: 300,
+      max: 300,
+      repairCost: 500
+    },
+    cyberEnhancements: {
+      aiAssistance: 10,
+      quantumStability: 7,
+      nanoTechnology: 6
+    },
+    description: "配备先进AI的烹饪助手，能够实时分析和指导烹饪过程",
+    icon: "🤖",
+    visualEffects: ["全息投影", "数据流", "AI界面", "预测轨迹"]
   },
+
+  // 特殊装备类
   {
-    id: "quantum_master_set",
-    name: "量子料理大师套装",
-    description: "掌控分子级烹饪的终极套装",
-    equipmentIds: ["quantum_santoku", "molecular_pressure_cooker", "ai_sous_chef_assistant"],
-    setBonuses: [
-      {
-        requiredPieces: 2,
-        bonus: "解锁量子烹饪技法",
-        effects: { accuracy: 30, specialBonus: "量子技法解锁" }
-      },
-      {
-        requiredPieces: 3,
-        bonus: "成为传说级厨师，所有属性+50%",
-        effects: { accuracy: 50, speed: 50, quality: 50, specialBonus: "传说厨师称号" }
-      }
-    ]
+    id: "reality_distortion_cooker",
+    name: "现实扭曲烹饪器",
+    cyberName: "Reality Distortion Culinary Device",
+    category: "特殊装备",
+    rarity: "神话",
+    level: 1,
+    maxLevel: 50,
+    basePrice: 50000,
+    upgradeCost: 5000,
+    effects: {
+      accuracyBonus: 50,
+      speedBonus: 40,
+      qualityBonus: 60,
+      specialEffect: "现实操控：可以违反物理法则进行烹饪"
+    },
+    requirements: {
+      playerLevel: 30,
+      prerequisiteEquipment: ["quantum_precision_blade", "ai_cooking_assistant"],
+      materials: [
+        { name: "现实碎片", amount: 1 },
+        { name: "虚空精华", amount: 5 },
+        { name: "时空稳定器", amount: 3 }
+      ]
+    },
+    durability: {
+      current: 1000,
+      max: 1000,
+      repairCost: 2000
+    },
+    cyberEnhancements: {
+      aiAssistance: 15,
+      quantumStability: 15,
+      nanoTechnology: 15
+    },
+    description: "传说中的终极烹饪设备，能够操控现实本身来创造完美料理",
+    icon: "✨",
+    visualEffects: ["现实扭曲", "时空裂缝", "维度光芒", "物理法则破碎"]
   }
 ];
 
-// 工具函数
-export const getEquipmentByType = (type: string) => {
-  return KITCHEN_EQUIPMENT.filter(equipment => equipment.type === type);
+// 设备升级材料
+export const UPGRADE_MATERIALS = {
+  "量子晶体": { price: 1000, rarity: "传说", description: "蕴含量子能量的神秘晶体" },
+  "纳米钢材": { price: 500, rarity: "史诗", description: "纳米技术强化的超级钢材" },
+  "精密传感器": { price: 800, rarity: "稀有", description: "能够检测分子级变化的传感器" },
+  "调料数据库": { price: 1200, rarity: "史诗", description: "包含全宇宙调料信息的数据库" },
+  "AI核心芯片": { price: 3000, rarity: "传说", description: "高级人工智能的核心处理器" },
+  "学习数据库": { price: 600, rarity: "稀有", description: "包含大量烹饪经验的学习数据" },
+  "现实碎片": { price: 10000, rarity: "神话", description: "现实本身的碎片，极其稀有" },
+  "时空稳定器": { price: 2000, rarity: "传说", description: "维持时空稳定的高科技装置" }
 };
 
-export const getEquipmentByRarity = (rarity: string) => {
-  return KITCHEN_EQUIPMENT.filter(equipment => equipment.rarity === rarity);
-};
-
-export const calculateTotalEffects = (equippedItems: KitchenEquipment[]) => {
-  return equippedItems.reduce((total, item) => ({
-    accuracy: total.accuracy + item.effects.accuracy,
-    speed: total.speed + item.effects.speed,
-    quality: total.quality + item.effects.quality
-  }), { accuracy: 0, speed: 0, quality: 0 });
-};
-
-export const checkSetBonuses = (equippedItems: KitchenEquipment[]) => {
-  const activeBonuses: any[] = [];
-  
-  EQUIPMENT_SETS.forEach(set => {
-    const equippedFromSet = equippedItems.filter(item => 
-      set.equipmentIds.includes(item.id)
-    ).length;
+// 计算设备总加成
+export const calculateEquipmentBonus = (equippedItems: Equipment[]) => {
+  return equippedItems.reduce((total, equipment) => {
+    const levelMultiplier = 1 + (equipment.level - 1) * 0.1;
+    const durabilityMultiplier = equipment.durability.current / equipment.durability.max;
     
-    set.setBonuses.forEach(bonus => {
-      if (equippedFromSet >= bonus.requiredPieces) {
-        activeBonuses.push({
-          setName: set.name,
-          bonus: bonus.bonus,
-          effects: bonus.effects
-        });
-      }
-    });
-  });
+    return {
+      accuracy: total.accuracy + equipment.effects.accuracyBonus * levelMultiplier * durabilityMultiplier,
+      speed: total.speed + equipment.effects.speedBonus * levelMultiplier * durabilityMultiplier,
+      quality: total.quality + equipment.effects.qualityBonus * levelMultiplier * durabilityMultiplier
+    };
+  }, { accuracy: 0, speed: 0, quality: 0 });
+};
+
+// 设备升级函数
+export const upgradeEquipment = (equipment: Equipment, playerCredits: number, playerMaterials: Record<string, number>) => {
+  if (equipment.level >= equipment.maxLevel) {
+    return { success: false, message: "设备已达到最高等级" };
+  }
   
-  return activeBonuses;
+  const upgradeCost = equipment.upgradeCost * equipment.level;
+  
+  if (playerCredits < upgradeCost) {
+    return { success: false, message: "信用点不足" };
+  }
+  
+  // 检查材料需求
+  if (equipment.requirements.materials) {
+    for (const material of equipment.requirements.materials) {
+      if (!playerMaterials[material.name] || playerMaterials[material.name] < material.amount) {
+        return { success: false, message: `缺少材料: ${material.name}` };
+      }
+    }
+  }
+  
+  // 执行升级
+  const upgradedEquipment = {
+    ...equipment,
+    level: equipment.level + 1,
+    effects: {
+      ...equipment.effects,
+      accuracyBonus: equipment.effects.accuracyBonus * 1.1,
+      speedBonus: equipment.effects.speedBonus * 1.1,
+      qualityBonus: equipment.effects.qualityBonus * 1.1
+    }
+  };
+  
+  return { 
+    success: true, 
+    equipment: upgradedEquipment, 
+    cost: upgradeCost,
+    message: "升级成功！" 
+  };
+};
+
+// 设备维修函数
+export const repairEquipment = (equipment: Equipment, playerCredits: number) => {
+  if (equipment.durability.current >= equipment.durability.max) {
+    return { success: false, message: "设备无需维修" };
+  }
+  
+  const repairCost = equipment.durability.repairCost;
+  
+  if (playerCredits < repairCost) {
+    return { success: false, message: "信用点不足" };
+  }
+  
+  const repairedEquipment = {
+    ...equipment,
+    durability: {
+      ...equipment.durability,
+      current: equipment.durability.max
+    }
+  };
+  
+  return {
+    success: true,
+    equipment: repairedEquipment,
+    cost: repairCost,
+    message: "维修完成！"
+  };
+};
+
+// 根据分类获取设备
+export const getEquipmentByCategory = (category: string) => {
+  return KITCHEN_EQUIPMENT.filter(eq => eq.category === category);
+};
+
+// 根据稀有度获取设备
+export const getEquipmentByRarity = (rarity: string) => {
+  return KITCHEN_EQUIPMENT.filter(eq => eq.rarity === rarity);
+};
+
+// 根据等级获取可用设备
+export const getAvailableEquipment = (playerLevel: number) => {
+  return KITCHEN_EQUIPMENT.filter(eq => eq.requirements.playerLevel <= playerLevel);
+};
+
+// 检查设备购买条件
+export const canPurchaseEquipment = (
+  equipment: Equipment, 
+  playerLevel: number, 
+  playerCredits: number,
+  ownedEquipment: string[],
+  playerMaterials: Record<string, number>
+) => {
+  // 检查等级要求
+  if (playerLevel < equipment.requirements.playerLevel) {
+    return { canPurchase: false, reason: `需要达到 ${equipment.requirements.playerLevel} 级` };
+  }
+  
+  // 检查信用点
+  if (playerCredits < equipment.basePrice) {
+    return { canPurchase: false, reason: "信用点不足" };
+  }
+  
+  // 检查前置设备
+  if (equipment.requirements.prerequisiteEquipment) {
+    for (const prereq of equipment.requirements.prerequisiteEquipment) {
+      if (!ownedEquipment.includes(prereq)) {
+        const prereqEquipment = KITCHEN_EQUIPMENT.find(eq => eq.id === prereq);
+        return { 
+          canPurchase: false, 
+          reason: `需要先购买: ${prereqEquipment?.name || prereq}` 
+        };
+      }
+    }
+  }
+  
+  // 检查材料需求
+  if (equipment.requirements.materials) {
+    for (const material of equipment.requirements.materials) {
+      if (!playerMaterials[material.name] || playerMaterials[material.name] < material.amount) {
+        return { 
+          canPurchase: false, 
+          reason: `缺少材料: ${material.name} x${material.amount}` 
+        };
+      }
+    }
+  }
+  
+  return { canPurchase: true, reason: "" };
+};
+
+// 设备效果描述
+export const getEquipmentEffectDescription = (equipment: Equipment) => {
+  const effects = [];
+  
+  if (equipment.effects.accuracyBonus > 0) {
+    effects.push(`精确度 +${equipment.effects.accuracyBonus}%`);
+  }
+  
+  if (equipment.effects.speedBonus > 0) {
+    effects.push(`速度 +${equipment.effects.speedBonus}%`);
+  }
+  
+  if (equipment.effects.qualityBonus > 0) {
+    effects.push(`品质 +${equipment.effects.qualityBonus}%`);
+  }
+  
+  if (equipment.effects.specialEffect) {
+    effects.push(`特殊效果: ${equipment.effects.specialEffect}`);
+  }
+  
+  return effects;
+};
+
+// 推荐设备升级
+export const recommendEquipmentUpgrades = (
+  ownedEquipment: Equipment[], 
+  playerLevel: number, 
+  playerCredits: number
+) => {
+  const recommendations = ownedEquipment
+    .filter(eq => eq.level < eq.maxLevel && eq.level < playerLevel)
+    .map(eq => {
+      const upgradeCost = eq.upgradeCost * eq.level;
+      const costEfficiency = (eq.effects.accuracyBonus + eq.effects.speedBonus + eq.effects.qualityBonus) / upgradeCost;
+      
+      return {
+        equipment: eq,
+        priority: costEfficiency,
+        affordable: playerCredits >= upgradeCost
+      };
+    })
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, 3);
+  
+  return recommendations;
+};
+
+// 设备套装效果
+export const EQUIPMENT_SETS = {
+  "基础厨师套装": {
+    items: ["basic_cyber_knife", "nano_cooking_pot"],
+    bonus: { accuracy: 10, speed: 5, quality: 8 },
+    description: "基础厨师的标准配置"
+  },
+  "专业厨师套装": {
+    items: ["quantum_precision_blade", "precision_seasoner", "ai_cooking_assistant"],
+    bonus: { accuracy: 25, speed: 20, quality: 30 },
+    description: "专业厨师的高级装备组合"
+  },
+  "传说大师套装": {
+    items: ["quantum_precision_blade", "precision_seasoner", "ai_cooking_assistant", "reality_distortion_cooker"],
+    bonus: { accuracy: 50, speed: 40, quality: 60 },
+    description: "传说级大师的终极装备"
+  }
+};
+
+// 检查套装效果
+export const checkSetBonus = (ownedEquipment: string[]) => {
+  const activeSets = [];
+  
+  for (const [setName, setData] of Object.entries(EQUIPMENT_SETS)) {
+    const hasAllItems = setData.items.every(item => ownedEquipment.includes(item));
+    if (hasAllItems) {
+      activeSets.push({
+        name: setName,
+        bonus: setData.bonus,
+        description: setData.description
+      });
+    }
+  }
+  
+  return activeSets;
 };

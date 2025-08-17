@@ -3,6 +3,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AudioVisualFeedback, EnhancedButton, AudioControlPanel, VisualEffectsControlPanel } from '@/components/audio-visual-feedback';
+import { triggerAudioEvent, AUDIO_EVENTS } from '@/data/audio-system';
+import { triggerVisualEffect, EFFECT_TRIGGERS } from '@/data/visual-effects-system';
 import { 
   Activity, 
   User, 
