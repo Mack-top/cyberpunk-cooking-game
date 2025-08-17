@@ -114,6 +114,46 @@ const ensurePortAvailable = async (port) => {
   }
 };
 
+// 开发者平台端口配置
+const FRONTEND_PORTS = [3001, 3002, 3003, 3004]; // 前端首选3001，备选3002-3004
+const BACKEND_PORTS = [5001, 5002, 5003, 5004];   // 后端首选5001，备选5002-5004
+
+const findAvailablePort = async (ports) => {
+  for (const port of ports) {
+    const isAvailable = await ensurePortAvailable(port);
+    if (isAvailable) {
+      return port;
+    }
+  }
+  throw new Error(`No available ports found in range: ${ports.join(', ')}`);
+};
+
+const getFrontendPort = async () => {
+  try {
+    const port = await findAvailablePort(FRONTEND_PORTS);
+    console.log(`Frontend will use port: ${port}`);
+    return port;
+  } catch (error) {
+    console.error('Failed to find available frontend port:', error.message);
+    throw error;
+  }
+};
+
+const getBackendPort = async () => {
+  try {
+    const port = await findAvailablePort(BACKEND_PORTS);
+    console.log(`Backend will use port: ${port}`);
+    return port;
+  } catch (error) {
+    console.error('Failed to find available backend port:', error.message);
+    throw error;
+  }
+};
+
 module.exports = {
   ensurePortAvailable,
+  getFrontendPort,
+  getBackendPort,
+  FRONTEND_PORTS,
+  BACKEND_PORTS,
 };

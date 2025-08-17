@@ -45,6 +45,12 @@ class MCPComponent(Component):
                 "description": "Cross-browser E2E testing and automation",
                 "npm_package": "@playwright/mcp@latest",
                 "required": False
+            },
+            "code-analysis": {
+                "name": "code-analysis",
+                "description": "Static code analysis and quality checks",
+                "npm_package": "@mcp-servers/code-analysis",
+                "required": False
             }
         }
     
