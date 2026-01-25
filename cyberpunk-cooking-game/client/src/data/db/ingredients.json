@@ -1,0 +1,275 @@
+{
+    "categories": [
+        {
+            "id": "meat",
+            "name": "肉类",
+            "icon": "🥩"
+        },
+        {
+            "id": "vegetable",
+            "name": "蔬菜",
+            "icon": "🥬"
+        },
+        {
+            "id": "spice",
+            "name": "调料",
+            "icon": "🧂"
+        },
+        {
+            "id": "quantum",
+            "name": "量子材料",
+            "icon": "⚛️"
+        },
+        {
+            "id": "synthetic",
+            "name": "合成材料",
+            "icon": "🧪"
+        }
+    ],
+    "rarityColors": {
+        "common": "#9CA3AF",
+        "uncommon": "#10B981",
+        "rare": "#3B82F6",
+        "epic": "#8B5CF6",
+        "legendary": "#F59E0B"
+    },
+    "ingredients": [
+        {
+            "id": "tofu",
+            "name": "嫩豆腐",
+            "cyberName": "纳米聚合蛋白质体",
+            "description": "口感极佳的基础食材",
+            "category": "vegetable",
+            "rarity": "common",
+            "basePrice": 20,
+            "maxStack": 99,
+            "sources": [
+                "market",
+                "farm"
+            ]
+        },
+        {
+            "id": "minced_beef",
+            "name": "牛肉末",
+            "cyberName": "高保真克隆牛肉纤维",
+            "description": "提供丰富的蛋白质和鲜味",
+            "category": "meat",
+            "rarity": "common",
+            "basePrice": 50,
+            "maxStack": 99,
+            "sources": [
+                "market",
+                "combat_loot"
+            ]
+        },
+        {
+            "id": "doubanjiang",
+            "name": "豆瓣酱",
+            "cyberName": "川式辣椒合成酱",
+            "description": "四川料理的灵魂调料",
+            "category": "spice",
+            "rarity": "common",
+            "basePrice": 30,
+            "maxStack": 50,
+            "sources": [
+                "market"
+            ]
+        },
+        {
+            "id": "sichuan_pepper",
+            "name": "花椒",
+            "cyberName": "麻痹神经因子",
+            "description": "带来独特的麻感体验",
+            "category": "spice",
+            "rarity": "uncommon",
+            "basePrice": 40,
+            "maxStack": 50,
+            "sources": [
+                "market",
+                "exploration"
+            ]
+        },
+        {
+            "id": "quantum_flour",
+            "name": "量子面粉",
+            "cyberName": "亚原子级精炼碳水",
+            "description": "处于叠加态的特殊面粉",
+            "category": "quantum",
+            "rarity": "epic",
+            "basePrice": 200,
+            "maxStack": 20,
+            "sources": [
+                "quantum_lab",
+                "faction_shop"
+            ]
+        },
+        {
+            "id": "nano_egg",
+            "name": "纳米强化蛋",
+            "cyberName": "分子重组卵蛋白",
+            "description": "经过纳米技术强化的鸡蛋",
+            "category": "synthetic",
+            "rarity": "rare",
+            "basePrice": 80,
+            "maxStack": 30,
+            "sources": [
+                "market",
+                "quest_reward"
+            ]
+        },
+        {
+            "id": "quantum_particles",
+            "name": "量子粒子",
+            "cyberName": "纠缠态风味因子",
+            "description": "量子料理的核心材料",
+            "category": "quantum",
+            "rarity": "legendary",
+            "basePrice": 500,
+            "maxStack": 10,
+            "sources": [
+                "quantum_lab",
+                "boss_loot"
+            ]
+        },
+        {
+            "id": "synthetic_broth",
+            "name": "合成高汤",
+            "cyberName": "人工智能调配汤底",
+            "description": "由AI优化配比的完美汤底",
+            "category": "synthetic",
+            "rarity": "uncommon",
+            "basePrice": 60,
+            "maxStack": 30,
+            "sources": [
+                "market",
+                "craft"
+            ]
+        },
+        {
+            "id": "black_market_beef",
+            "name": "黑市特供牛肉",
+            "cyberName": "来源不明的优质蛋白",
+            "description": "只有暗影财团渠道才能获得",
+            "category": "meat",
+            "rarity": "epic",
+            "basePrice": 300,
+            "maxStack": 10,
+            "sources": [
+                "black_market"
+            ],
+            "requiredFaction": "shadow-syndicate",
+            "requiredTier": 2
+        },
+        {
+            "id": "synthetic_butter",
+            "name": "合成黄油",
+            "cyberName": "人造脂肪涂层",
+            "description": "零卡路里的完美替代品",
+            "category": "synthetic",
+            "rarity": "common",
+            "basePrice": 25,
+            "maxStack": 50,
+            "sources": [
+                "market"
+            ]
+        },
+        {
+            "id": "neon_herbs",
+            "name": "霓虹香草",
+            "cyberName": "基因改造调味植物",
+            "description": "发光的基因改造香草",
+            "category": "vegetable",
+            "rarity": "rare",
+            "basePrice": 100,
+            "maxStack": 30,
+            "sources": [
+                "exploration",
+                "faction_shop"
+            ]
+        },
+        {
+            "id": "shadow_sauce",
+            "name": "暗影酱",
+            "cyberName": "财团机密调味料",
+            "description": "暗影财团的独家秘方",
+            "category": "spice",
+            "rarity": "epic",
+            "basePrice": 250,
+            "maxStack": 10,
+            "sources": [
+                "black_market"
+            ],
+            "requiredFaction": "shadow-syndicate",
+            "requiredTier": 3
+        },
+        {
+            "id": "synthetic_rice",
+            "name": "合成寿司米",
+            "cyberName": "完美粘度碳水晶体",
+            "description": "专为寿司设计的完美米粒",
+            "category": "synthetic",
+            "rarity": "uncommon",
+            "basePrice": 45,
+            "maxStack": 50,
+            "sources": [
+                "market"
+            ]
+        },
+        {
+            "id": "lab_grown_fish",
+            "name": "实验室培养鱼",
+            "cyberName": "零污染克隆海鲜",
+            "description": "无重金属风险的纯净鱼肉",
+            "category": "meat",
+            "rarity": "rare",
+            "basePrice": 120,
+            "maxStack": 20,
+            "sources": [
+                "market",
+                "quantum_lab"
+            ]
+        },
+        {
+            "id": "nori_sheets",
+            "name": "海苔片",
+            "cyberName": "藻类纤维薄膜",
+            "description": "传统海苔的现代版本",
+            "category": "vegetable",
+            "rarity": "common",
+            "basePrice": 15,
+            "maxStack": 99,
+            "sources": [
+                "market"
+            ]
+        },
+        {
+            "id": "wasabi_paste",
+            "name": "芥末酱",
+            "cyberName": "辛辣刺激合成物",
+            "description": "开胃醒脑的经典调味",
+            "category": "spice",
+            "rarity": "common",
+            "basePrice": 20,
+            "maxStack": 50,
+            "sources": [
+                "market"
+            ]
+        },
+        {
+            "id": "neural_extract",
+            "name": "神经提取液",
+            "cyberName": "生物电导增强剂",
+            "description": "增强神经信号传导的珍贵材料",
+            "category": "quantum",
+            "rarity": "legendary",
+            "basePrice": 800,
+            "maxStack": 5,
+            "sources": [
+                "quantum_lab",
+                "abyss_reward"
+            ],
+            "requiredFaction": "quantum-corp",
+            "requiredTier": 4
+        }
+    ]
+}

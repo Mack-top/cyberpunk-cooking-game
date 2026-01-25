@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Star, ArrowLeft } from 'lucide-react'; // Import ArrowLeft icon
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate, Link } from 'react-router-dom'; // Import useNavigate and Link
 
 const GameDetail: React.FC = () => {
   const navigate = useNavigate(); // Initialize useNavigate
@@ -55,8 +55,8 @@ const GameDetail: React.FC = () => {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-all duration-300">
               添加到游戏库
             </Button>
-            <Button variant="outline" className="border-blue-500 text-blue-300 hover:bg-blue-600 hover:text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-all duration-300">
-              立即启动
+            <Button variant="outline" className="border-blue-500 text-blue-300 hover:bg-blue-600 hover:text-white font-semibold py-3 px-6 rounded-full shadow-lg transition-all duration-300" asChild>
+              <Link to={`/play/${game.id}`}>立即启动</Link>
             </Button>
           </div>
         </section>

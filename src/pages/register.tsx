@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/context/AuthContext'; // Import useAuth
 
 const Register: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -12,12 +13,13 @@ const Register: React.FC = () => {
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login } = useAuth(); // Use useAuth hook
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
 
     try {
-      const response = await fetch('http://localhost:3001/api/register', {
+      const response = await fetch('http://localhost:13001/api/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -28,8 +30,7 @@ const Register: React.FC = () => {
       const data = await response.json();
 
       if (response.ok) {
-        localStorage.setItem('token', data.token); // Store the JWT token
-        localStorage.setItem('user', JSON.stringify(data.user)); // Store user info
+        login(data.token, data.user); // Use login function from context
         toast({
           title: "注册成功",
           description: "您的账户已创建并登录成功。",
@@ -67,6 +68,7 @@ const Register: React.FC = () => {
               <Label htmlFor="username" className="text-gray-300">用户名</Label>
               <Input
                 id="username"
+                data-testid="register-username"
                 type="text"
                 placeholder="选择一个用户名"
                 value={username}
@@ -79,6 +81,7 @@ const Register: React.FC = () => {
               <Label htmlFor="email" className="text-gray-300">邮箱 (可选)</Label>
               <Input
                 id="email"
+                data-testid="register-email"
                 type="email"
                 placeholder="您的邮箱地址"
                 value={email}
@@ -90,6 +93,7 @@ const Register: React.FC = () => {
               <Label htmlFor="password" className="text-gray-300">密码</Label>
               <Input
                 id="password"
+                data-testid="register-password"
                 type="password"
                 placeholder="设置您的密码"
                 value={password}
@@ -98,7 +102,7 @@ const Register: React.FC = () => {
                 className="bg-gray-700 border-gray-600 text-white focus:border-blue-500"
               />
             </div>
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+            <Button type="submit" data-testid="register-submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
               注册
             </Button>
           </form>

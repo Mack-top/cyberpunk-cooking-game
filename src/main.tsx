@@ -27,6 +27,8 @@ import GameLibrary from './pages/game-library.tsx'; // Import GameLibrary page
 import GameDetail from './pages/game-detail.tsx'; // Import GameDetail page
 import UserProfile from './pages/user-profile.tsx'; // Import UserProfile page
 import UserManagement from './pages/user-management.tsx'; // Import UserManagement page
+import { CookingScreen } from './pages/cooking-screen.tsx';
+import HUDPreview from './pages/hud-preview.tsx'; // Import HUDPreview
 
 const router = createBrowserRouter([
   {
@@ -44,6 +46,10 @@ const router = createBrowserRouter([
       {
         path: "/register",
         element: <Register />,
+      },
+      {
+        path: "/hud-preview", // Temporary route for design verification
+        element: <HUDPreview />,
       },
       // Protected routes start here
       {
@@ -79,6 +85,10 @@ const router = createBrowserRouter([
           {
             path: "/player-profile",
             element: <UserProfile />,
+          },
+          {
+            path: "/play/:gameId",
+            element: <CookingScreen />, // Add CookingScreen route
           },
         ],
       },

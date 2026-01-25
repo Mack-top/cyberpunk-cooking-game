@@ -1,0 +1,445 @@
+{
+    "npcs": [
+        {
+            "id": "master_chef",
+            "name": "大师傅",
+            "personality": {
+                "traits": [
+                    "智慧",
+                    "耐心",
+                    "严厉"
+                ],
+                "interests": [
+                    "cooking",
+                    "teaching",
+                    "traditional_recipes"
+                ],
+                "fears": [
+                    "losing_knowledge",
+                    "dishonor"
+                ],
+                "goals": [
+                    "preserve_tradition",
+                    "train_master_chefs"
+                ],
+                "communicationStyle": "formal",
+                "emotionalRange": {
+                    "min": 20,
+                    "max": 80,
+                    "current": 60
+                }
+            },
+            "knowledge": {
+                "cookingSkills": [
+                    "all"
+                ],
+                "worldLore": [
+                    "ancient_cooking_secrets",
+                    "cyberpunk_food_culture"
+                ],
+                "personalHistory": [
+                    "former_imperial_chef",
+                    "survived_cyberpunk_revolution"
+                ],
+                "secrets": [
+                    "forbidden_recipes",
+                    "hidden_ingredients"
+                ],
+                "rumors": [
+                    "underground_cooking_clubs",
+                    "cybernetically_enhanced_chefs"
+                ]
+            },
+            "relationships": [],
+            "currentMood": {
+                "primary": "calm",
+                "intensity": 50,
+                "modifiers": [],
+                "duration": 3600
+            },
+            "location": "kitchen_master",
+            "schedule": [
+                {
+                    "time": "06:00",
+                    "activity": "morning_preparation",
+                    "location": "kitchen_master",
+                    "priority": "high"
+                },
+                {
+                    "time": "12:00",
+                    "activity": "lunch_service",
+                    "location": "kitchen_master",
+                    "priority": "high"
+                },
+                {
+                    "time": "18:00",
+                    "activity": "dinner_service",
+                    "location": "kitchen_master",
+                    "priority": "high"
+                },
+                {
+                    "time": "22:00",
+                    "activity": "cleanup",
+                    "location": "kitchen_master",
+                    "priority": "medium"
+                }
+            ]
+        },
+        {
+            "id": "street_vendor",
+            "name": "街边小贩",
+            "personality": {
+                "traits": [
+                    "友善",
+                    "健谈",
+                    "投机"
+                ],
+                "interests": [
+                    "gossip",
+                    "business",
+                    "street_food"
+                ],
+                "fears": [
+                    "police_raids",
+                    "bad_weather"
+                ],
+                "goals": [
+                    "expand_business",
+                    "find_better_location"
+                ],
+                "communicationStyle": "casual",
+                "emotionalRange": {
+                    "min": 30,
+                    "max": 90,
+                    "current": 75
+                }
+            },
+            "knowledge": {
+                "cookingSkills": [
+                    "street_food",
+                    "quick_recipes"
+                ],
+                "worldLore": [
+                    "street_culture",
+                    "underground_networks"
+                ],
+                "personalHistory": [
+                    "former_restaurant_worker",
+                    "street_survivor"
+                ],
+                "secrets": [
+                    "illegal_ingredients",
+                    "underground_markets"
+                ],
+                "rumors": [
+                    "government_corruption",
+                    "cyberpunk_gangs"
+                ]
+            },
+            "relationships": [],
+            "currentMood": {
+                "primary": "cheerful",
+                "intensity": 70,
+                "modifiers": [],
+                "duration": 1800
+            },
+            "location": "street_market",
+            "schedule": [
+                {
+                    "time": "08:00",
+                    "activity": "setup_stall",
+                    "location": "street_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "12:00",
+                    "activity": "lunch_rush",
+                    "location": "street_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "18:00",
+                    "activity": "dinner_rush",
+                    "location": "street_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "20:00",
+                    "activity": "packup",
+                    "location": "street_market",
+                    "priority": "medium"
+                }
+            ]
+        },
+        {
+            "id": "quantum_scientist",
+            "name": "量子科学家",
+            "personality": {
+                "traits": [
+                    "天才",
+                    "古怪",
+                    "偏执"
+                ],
+                "interests": [
+                    "quantum_physics",
+                    "experiments",
+                    "theoretical_research"
+                ],
+                "fears": [
+                    "funding_cuts",
+                    "experiment_failures"
+                ],
+                "goals": [
+                    "discover_quantum_secrets",
+                    "advance_science",
+                    "nobel_prize"
+                ],
+                "communicationStyle": "mysterious",
+                "emotionalRange": {
+                    "min": 10,
+                    "max": 90,
+                    "current": 45
+                }
+            },
+            "knowledge": {
+                "cookingSkills": [
+                    "molecular_gastronomy",
+                    "quantum_cooking"
+                ],
+                "worldLore": [
+                    "quantum_theory",
+                    "scientific_discoveries",
+                    "future_technology"
+                ],
+                "personalHistory": [
+                    "former_research_institute",
+                    "quantum_experiment_survivor"
+                ],
+                "secrets": [
+                    "quantum_ingredients",
+                    "time_manipulation_recipes"
+                ],
+                "rumors": [
+                    "government_coverups",
+                    "alien_technology"
+                ]
+            },
+            "relationships": [],
+            "currentMood": {
+                "primary": "focused",
+                "intensity": 80,
+                "modifiers": [
+                    "excited"
+                ],
+                "duration": 7200
+            },
+            "location": "quantum_laboratory",
+            "schedule": [
+                {
+                    "time": "00:00",
+                    "activity": "night_research",
+                    "location": "quantum_laboratory",
+                    "priority": "high"
+                },
+                {
+                    "time": "08:00",
+                    "activity": "morning_experiments",
+                    "location": "quantum_laboratory",
+                    "priority": "high"
+                },
+                {
+                    "time": "16:00",
+                    "activity": "data_analysis",
+                    "location": "quantum_laboratory",
+                    "priority": "medium"
+                },
+                {
+                    "time": "20:00",
+                    "activity": "theoretical_work",
+                    "location": "quantum_laboratory",
+                    "priority": "high"
+                }
+            ]
+        },
+        {
+            "id": "cyber_merchant",
+            "name": "赛博商人",
+            "personality": {
+                "traits": [
+                    "精明",
+                    "魅力",
+                    "冒险家"
+                ],
+                "interests": [
+                    "business",
+                    "technology",
+                    "networking"
+                ],
+                "fears": [
+                    "market_crashes",
+                    "competition"
+                ],
+                "goals": [
+                    "build_empire",
+                    "control_market",
+                    "become_richest"
+                ],
+                "communicationStyle": "friendly",
+                "emotionalRange": {
+                    "min": 25,
+                    "max": 85,
+                    "current": 65
+                }
+            },
+            "knowledge": {
+                "cookingSkills": [
+                    "luxury_cuisine",
+                    "exotic_ingredients"
+                ],
+                "worldLore": [
+                    "market_dynamics",
+                    "corporate_politics",
+                    "wealth_distribution"
+                ],
+                "personalHistory": [
+                    "former_corporate_executive",
+                    "self_made_entrepreneur"
+                ],
+                "secrets": [
+                    "insider_trading",
+                    "corporate_espionage"
+                ],
+                "rumors": [
+                    "market_manipulation",
+                    "secret_deals"
+                ]
+            },
+            "relationships": [],
+            "currentMood": {
+                "primary": "confident",
+                "intensity": 70,
+                "modifiers": [
+                    "ambitious"
+                ],
+                "duration": 5400
+            },
+            "location": "luxury_market",
+            "schedule": [
+                {
+                    "time": "09:00",
+                    "activity": "market_analysis",
+                    "location": "luxury_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "12:00",
+                    "activity": "client_meetings",
+                    "location": "luxury_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "15:00",
+                    "activity": "deal_negotiations",
+                    "location": "luxury_market",
+                    "priority": "high"
+                },
+                {
+                    "time": "18:00",
+                    "activity": "networking_events",
+                    "location": "luxury_market",
+                    "priority": "medium"
+                }
+            ]
+        },
+        {
+            "id": "mysterious_stranger",
+            "name": "神秘陌生人",
+            "personality": {
+                "traits": [
+                    "神秘",
+                    "难以捉摸",
+                    "危险"
+                ],
+                "interests": [
+                    "secrets",
+                    "power",
+                    "hidden_knowledge"
+                ],
+                "fears": [
+                    "exposure",
+                    "losing_control"
+                ],
+                "goals": [
+                    "maintain_secrecy",
+                    "gather_intelligence",
+                    "manipulate_events"
+                ],
+                "communicationStyle": "mysterious",
+                "emotionalRange": {
+                    "min": 5,
+                    "max": 95,
+                    "current": 30
+                }
+            },
+            "knowledge": {
+                "cookingSkills": [
+                    "forbidden_recipes",
+                    "dark_cuisine"
+                ],
+                "worldLore": [
+                    "hidden_history",
+                    "secret_organizations",
+                    "forbidden_knowledge"
+                ],
+                "personalHistory": [
+                    "unknown_origin",
+                    "multiple_identities"
+                ],
+                "secrets": [
+                    "world_truths",
+                    "conspiracy_theories"
+                ],
+                "rumors": [
+                    "shadow_government",
+                    "alien_contact"
+                ]
+            },
+            "relationships": [],
+            "currentMood": {
+                "primary": "cautious",
+                "intensity": 60,
+                "modifiers": [
+                    "suspicious"
+                ],
+                "duration": 3600
+            },
+            "location": "dark_alley",
+            "schedule": [
+                {
+                    "time": "21:00",
+                    "activity": "night_patrol",
+                    "location": "dark_alley",
+                    "priority": "high"
+                },
+                {
+                    "time": "02:00",
+                    "activity": "secret_meetings",
+                    "location": "dark_alley",
+                    "priority": "high"
+                },
+                {
+                    "time": "06:00",
+                    "activity": "information_gathering",
+                    "location": "dark_alley",
+                    "priority": "medium"
+                },
+                {
+                    "time": "14:00",
+                    "activity": "planning",
+                    "location": "dark_alley",
+                    "priority": "low"
+                }
+            ]
+        }
+    ]
+}

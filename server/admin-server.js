@@ -4,35 +4,69 @@ const path = require('path');
 const sqlite3 = require('sqlite3').verbose(); // Keep this for legacy endpoints
 const multer = require('multer');
 const fs = require('fs');
-const tcb = require('tcb-admin-node'); // Import tcb-admin-node
-const bcrypt = require('bcryptjs'); // Import bcryptjs for password hashing
+const jwt = require('jsonwebtoken'); // Import jsonwebtoken
+require('dotenv').config(); // Load environment variables
 
-// Export a function that takes the db instance
-module.exports = (db) => {
+// Import Models and DB Wrapper
+const db = require('./database-async');
+const User = require('./models/User');
+const Project = require('./models/Project');
+
+// Export a function (dbIgnored because we import the singleton wrapper)
+module.exports = (dbIgnored) => {
   const app = express();
-  const port = 3002; // Admin server will run on port 3002
+  const port = process.env.ADMIN_SERVER_PORT || 13002; // Use env port
+  const JWT_SECRET = process.env.JWT_SECRET || 'default_dev_secret'; // Use env secret
 
-  // Initialize CloudBase Admin SDK (if needed for admin operations)
-  // Replace 'YOUR_CLOUD_BASE_SECRET_ID', 'YOUR_CLOUD_BASE_SECRET_KEY', 'YOUR_CLOUD_BASE_ENV_ID' with your actual credentials
-  tcb.init({
-    secretId: 'YOUR_CLOUD_BASE_SECRET_ID',
-    secretKey: 'YOUR_CLOUD_BASE_SECRET_KEY',
-    env: 'YOUR_CLOUD_BASE_ENV_ID'
-  });
+  // Initialize CloudBase Admin SDK (Removed during refactor as credentials were placeholders)
+  // tcb.init({...});
 
   app.use(cors());
   app.use(express.json());
+  app.use(express.json());
+
+  // Root route for server verification
+  app.get('/', (req, res) => {
+    console.log('Admin server root route hit');
+    res.json({
+      status: 'success',
+      service: 'Admin Server',
+      message: 'Admin server is running successfully',
+      version: '1.0.0'
+    });
+  });
+
   app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Serve uploaded files
 
   // Helper function to log activities
   const logActivity = (type, description) => {
     const sql = `INSERT INTO activities (type, description) VALUES (?, ?)`;
-    db.run(sql, [type, description], (err) => {
-      if (err) {
-        console.error("Error logging activity:", err.message);
+    // Fire and forget async log
+    db.run(sql, [type, description]).catch(err => console.error("Error logging activity:", err.message));
+  };
+
+  // Middleware to verify JWT and Admin Role
+  const authenticateAdmin = (req, res, next) => {
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
+
+    if (token == null) return res.sendStatus(401); // No token, unauthorized
+
+    jwt.verify(token, JWT_SECRET, (err, user) => {
+      if (err) return res.sendStatus(403); // Token invalid or expired, forbidden
+
+      if (user.role !== 'admin') {
+        return res.status(403).json({ message: "Access denied. Admin role required." });
       }
+
+      req.user = user; // Attach user payload to request
+      next();
     });
   };
+
+  // Apply authentication to ALL /api routes
+  // Note: If there were public routes, we would exclude them. Assuming all admin APIs are protected.
+  app.use('/api', authenticateAdmin);
 
   // Helper function to map frontend types to SQLite types
   const mapToSqliteType = (frontendType) => {
@@ -64,83 +98,64 @@ module.exports = (db) => {
   // --- API for Projects ---
 
   // GET all projects
-  app.get('/api/projects', (req, res) => {
-    db.all("SELECT * FROM projects", [], (err, rows) => {
-      if (err) {
-        res.status(500).json({ "error": err.message });
-        return;
-      }
-      // The frontend expects string IDs, so let's convert them
-      const projects = rows.map(p => ({...p, id: p.id.toString()}));
+  app.get('/api/projects', async (req, res) => {
+    try {
+      const projects = await Project.findAll();
       res.json(projects);
-    });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
   // GET a single project by id
-  app.get('/api/projects/:id', (req, res) => {
-    const id = parseInt(req.params.id, 10);
-    db.get("SELECT * FROM projects WHERE id = ?", [id], (err, row) => {
-      if (err) {
-        res.status(500).json({ "error": err.message });
-        return;
-      }
-      if (row) {
-          // Convert id to string to match frontend expectation
-          res.json({...row, id: row.id.toString()});
+  app.get('/api/projects/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      const project = await Project.findById(id);
+      if (project) {
+        res.json(project);
       } else {
-          res.status(404).json({ "message": "Project not found" });
+        res.status(404).json({ "message": "Project not found" });
       }
-    });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
   // PUT (update) an existing project
-  app.put('/api/projects/:id', (req, res) => {
-      const { name, description, team, progress } = req.body;
+  app.put('/api/projects/:id', async (req, res) => {
+    try {
       const id = parseInt(req.params.id, 10);
-      const sql = `UPDATE projects SET 
-                      name = COALESCE(?, name), 
-                      description = COALESCE(?, description), 
-                      team = COALESCE(?, team), 
-                      progress = COALESCE(?, progress)
-                   WHERE id = ?`;
-      const params = [name, description, team, progress, id];
-      db.run(sql, params, function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Project not found" });
-          }
-          logActivity('项目更新', `更新了项目: "${name || '未知项目'}" (ID: ${id})`);
-          res.json({ message: "Project updated successfully", changes: this.changes });
-      });
+      const result = await Project.update(id, req.body);
+
+      if (result.changes === 0) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+
+      logActivity('项目更新', `更新了项目 (ID: ${id})`);
+      res.json({ message: "Project updated successfully", changes: result.changes });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
   // DELETE a project
-  app.delete('/api/projects/:id', (req, res) => {
+  app.delete('/api/projects/:id', async (req, res) => {
+    try {
       const id = parseInt(req.params.id, 10);
-      // First, get the project name for logging
-      db.get("SELECT name FROM projects WHERE id = ?", [id], (err, row) => {
-          if (err) {
-              return res.status(500).json({ "error": err.message });
-          }
-          if (!row) {
-              return res.status(404).json({ message: "Project not found" });
-          }
-          const projectName = row.name;
-          const sql = 'DELETE FROM projects WHERE id = ?';
-          db.run(sql, [id], function(err) {
-              if (err) {
-                  res.status(500).json({ "error": err.message });
-                  return;
-              }
-              if (this.changes > 0) {
-                  logActivity('项目删除', `删除了项目: "${projectName}"`);
-              }
-              res.json({ message: "Project deleted successfully", changes: this.changes });
-          });
-      });
+      const project = await Project.findById(id);
+
+      if (!project) {
+        return res.status(404).json({ message: "Project not found" });
+      }
+
+      await Project.delete(id);
+      logActivity('项目删除', `删除了项目: "${project.name}"`);
+
+      res.json({ message: "Project deleted successfully" });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
 
@@ -152,8 +167,8 @@ module.exports = (db) => {
     let sql = "SELECT * FROM tasks";
     let params = [];
     if (projectId) {
-        sql += " WHERE projectId = ?";
-        params.push(projectId);
+      sql += " WHERE projectId = ?";
+      params.push(projectId);
     }
 
     db.all(sql, params, (err, rows) => {
@@ -162,7 +177,7 @@ module.exports = (db) => {
         return;
       }
       // The frontend expects string IDs, so let's convert them
-      const tasks = rows.map(t => ({...t, id: t.id.toString()}));
+      const tasks = rows.map(t => ({ ...t, id: t.id.toString() }));
       res.json(tasks);
     });
   });
@@ -176,7 +191,7 @@ module.exports = (db) => {
     }
     const sql = 'INSERT INTO tasks (title, description, status, assignee, priority, projectId) VALUES (?, ?, ?, ?, ?, ?)';
     const params = [title, description, status || 'todo', assignee, priority || 'medium', projectId];
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
       if (err) {
         res.status(500).json({ "error": err.message });
         return;
@@ -191,9 +206,9 @@ module.exports = (db) => {
 
   // PUT (update) an existing task
   app.put('/api/tasks/:id', (req, res) => {
-      const { title, description, status, assignee, priority, projectId } = req.body;
-      const id = parseInt(req.params.id, 10);
-      const sql = `UPDATE tasks SET 
+    const { title, description, status, assignee, priority, projectId } = req.body;
+    const id = parseInt(req.params.id, 10);
+    const sql = `UPDATE tasks SET 
                       title = COALESCE(?, title), 
                       description = COALESCE(?, description), 
                       status = COALESCE(?, status), 
@@ -201,43 +216,43 @@ module.exports = (db) => {
                       priority = COALESCE(?, priority), 
                       projectId = COALESCE(?, projectId) 
                    WHERE id = ?`;
-      const params = [title, description, status, assignee, priority, projectId, id];
-      db.run(sql, params, function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Task not found" });
-          }
-          res.json({ message: "Task updated successfully", changes: this.changes });
-      });
+    const params = [title, description, status, assignee, priority, projectId, id];
+    db.run(sql, params, function (err) {
+      if (err) {
+        res.status(500).json({ "error": err.message });
+        return;
+      }
+      if (this.changes === 0) {
+        return res.status(404).json({ message: "Task not found" });
+      }
+      res.json({ message: "Task updated successfully", changes: this.changes });
+    });
   });
 
   // DELETE a task
   app.delete('/api/tasks/:id', (req, res) => {
-      const id = parseInt(req.params.id, 10);
-      // First, get the task title for logging
-      db.get("SELECT title FROM tasks WHERE id = ?", [id], (err, row) => {
-          if (err) {
-              return res.status(500).json({ "error": err.message });
-          }
-          if (!row) {
-              return res.status(404).json({ message: "Task not found" });
-          }
-          const taskTitle = row.title;
-          const sql = 'DELETE FROM tasks WHERE id = ?';
-          db.run(sql, [id], function(err) {
-              if (err) {
-                  res.status(500).json({ "error": err.message });
-                  return;
-              }
-              if (this.changes > 0) {
-                  logActivity('任务删除', `删除了任务: "${taskTitle}"`);
-              }
-              res.json({ message: "Task deleted successfully", changes: this.changes });
-          });
+    const id = parseInt(req.params.id, 10);
+    // First, get the task title for logging
+    db.get("SELECT title FROM tasks WHERE id = ?", [id], (err, row) => {
+      if (err) {
+        return res.status(500).json({ "error": err.message });
+      }
+      if (!row) {
+        return res.status(404).json({ message: "Task not found" });
+      }
+      const taskTitle = row.title;
+      const sql = 'DELETE FROM tasks WHERE id = ?';
+      db.run(sql, [id], function (err) {
+        if (err) {
+          res.status(500).json({ "error": err.message });
+          return;
+        }
+        if (this.changes > 0) {
+          logActivity('任务删除', `删除了任务: "${taskTitle}"`);
+        }
+        res.json({ message: "Task deleted successfully", changes: this.changes });
       });
+    });
   });
 
 
@@ -262,7 +277,7 @@ module.exports = (db) => {
     }
     const sql = 'INSERT INTO recipes (name, ingredients, difficulty) VALUES (?, ?, ?)';
     const params = [name, ingredients, difficulty];
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
       if (err) {
         res.status(500).json({ "error": err.message });
         return;
@@ -273,40 +288,40 @@ module.exports = (db) => {
 
   // PUT (update) an existing recipe
   app.put('/api/recipes/:id', (req, res) => {
-      const { name, ingredients, difficulty } = req.body;
-      const id = parseInt(req.params.id, 10);
-      const sql = `UPDATE recipes SET 
+    const { name, ingredients, difficulty } = req.body;
+    const id = parseInt(req.params.id, 10);
+    const sql = `UPDATE recipes SET 
                       name = COALESCE(?, name), 
                       ingredients = COALESCE(?, ingredients), 
                       difficulty = COALESCE(?, difficulty)
                    WHERE id = ?`;
-      const params = [name, ingredients, difficulty, id];
-      db.run(sql, params, function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Recipe not found" });
-          }
-          res.json({ message: "Recipe updated successfully", changes: this.changes });
-      });
+    const params = [name, ingredients, difficulty, id];
+    db.run(sql, params, function (err) {
+      if (err) {
+        res.status(500).json({ "error": err.message });
+        return;
+      }
+      if (this.changes === 0) {
+        return res.status(404).json({ message: "Recipe not found" });
+      }
+      res.json({ message: "Recipe updated successfully", changes: this.changes });
+    });
   });
 
   // DELETE a recipe
   app.delete('/api/recipes/:id', (req, res) => {
-      const id = parseInt(req.params.id, 10);
-      const sql = 'DELETE FROM recipes WHERE id = ?';
-      db.run(sql, [id], function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Recipe not found" });
-          }
-          res.json({ message: "Recipe deleted successfully", changes: this.changes });
-      });
+    const id = parseInt(req.params.id, 10);
+    const sql = 'DELETE FROM recipes WHERE id = ?';
+    db.run(sql, [id], function (err) {
+      if (err) {
+        res.status(500).json({ "error": err.message });
+        return;
+      }
+      if (this.changes === 0) {
+        return res.status(404).json({ message: "Recipe not found" });
+      }
+      res.json({ message: "Recipe deleted successfully", changes: this.changes });
+    });
   });
 
 
@@ -331,7 +346,7 @@ module.exports = (db) => {
     }
     const sql = 'INSERT INTO ingredients (name, type, rarity) VALUES (?, ?, ?)';
     const params = [name, type, rarity];
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
       if (err) {
         res.status(500).json({ "error": err.message });
         return;
@@ -342,40 +357,40 @@ module.exports = (db) => {
 
   // PUT (update) an existing ingredient
   app.put('/api/ingredients/:id', (req, res) => {
-      const { name, type, rarity } = req.body;
-      const id = parseInt(req.params.id, 10);
-      const sql = `UPDATE ingredients SET 
+    const { name, type, rarity } = req.body;
+    const id = parseInt(req.params.id, 10);
+    const sql = `UPDATE ingredients SET 
                       name = COALESCE(?, name), 
                       type = COALESCE(?, type), 
                       rarity = COALESCE(?, rarity)
                    WHERE id = ?`;
-      const params = [name, type, rarity, id];
-      db.run(sql, params, function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Ingredient not found" });
-          }
-          res.json({ message: "Ingredient updated successfully", changes: this.changes });
-      });
+    const params = [name, type, rarity, id];
+    db.run(sql, params, function (err) {
+      if (err) {
+        res.status(500).json({ "error": err.message });
+        return;
+      }
+      if (this.changes === 0) {
+        return res.status(404).json({ message: "Ingredient not found" });
+      }
+      res.json({ message: "Ingredient updated successfully", changes: this.changes });
+    });
   });
 
   // DELETE an ingredient
   app.delete('/api/ingredients/:id', (req, res) => {
-      const id = parseInt(req.params.id, 10);
-      const sql = 'DELETE FROM ingredients WHERE id = ?';
-      db.run(sql, [id], function(err) {
-          if (err) {
-              res.status(500).json({ "error": err.message });
-              return;
-          }
-          if (this.changes === 0) {
-              return res.status(404).json({ message: "Ingredient not found" });
-          }
-          res.json({ message: "Ingredient deleted successfully", changes: this.changes });
-      });
+    const id = parseInt(req.params.id, 10);
+    const sql = 'DELETE FROM ingredients WHERE id = ?';
+    db.run(sql, [id], function (err) {
+      if (err) {
+        res.status(500).json({ "error": err.message });
+        return;
+      }
+      if (this.changes === 0) {
+        return res.status(404).json({ message: "Ingredient not found" });
+      }
+      res.json({ message: "Ingredient deleted successfully", changes: this.changes });
+    });
   });
 
 
@@ -390,11 +405,11 @@ module.exports = (db) => {
     const { name, type, projectId } = req.body; // Get projectId from body
     const { filename, path: filePath, size } = req.file;
     const uploadDate = new Date().toISOString();
-    
+
     const sql = 'INSERT INTO assets (name, path, type, size, uploadDate, projectId) VALUES (?, ?, ?, ?, ?, ?)';
     const params = [name || filename, `/uploads/${filename}`, type || req.file.mimetype, size, uploadDate, projectId];
 
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
       if (err) {
         // If DB insert fails, delete the uploaded file
         fs.unlinkSync(filePath);
@@ -419,8 +434,8 @@ module.exports = (db) => {
     let sql = "SELECT * FROM assets";
     let params = [];
     if (projectId) {
-        sql += " WHERE projectId = ?";
-        params.push(projectId);
+      sql += " WHERE projectId = ?";
+      params.push(projectId);
     }
 
     db.all(sql, params, (err, rows) => {
@@ -434,39 +449,39 @@ module.exports = (db) => {
 
   // DELETE an asset
   app.delete('/api/assets/:id', (req, res) => {
-      const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id, 10);
 
-      // First, get the file path and name from the database
-      db.get("SELECT path, name FROM assets WHERE id = ?", [id], (err, row) => {
-          if (err) {
-              return res.status(500).json({ "error": err.message });
+    // First, get the file path and name from the database
+    db.get("SELECT path, name FROM assets WHERE id = ?", [id], (err, row) => {
+      if (err) {
+        return res.status(500).json({ "error": err.message });
+      }
+      if (!row) {
+        return res.status(404).json({ message: "Asset not found in database." });
+      }
+
+      const assetPath = path.join(__dirname, row.path);
+      const assetName = row.name;
+
+      // Second, delete the file from the filesystem
+      fs.unlink(assetPath, (fsErr) => {
+        if (fsErr) {
+          console.error("Error deleting file:", fsErr);
+        }
+
+        // Third, delete the record from the database
+        const sql = 'DELETE FROM assets WHERE id = ?';
+        db.run(sql, [id], function (dbErr) {
+          if (dbErr) {
+            return res.status(500).json({ "error": dbErr.message });
           }
-          if (!row) {
-              return res.status(404).json({ message: "Asset not found in database." });
+          if (this.changes > 0) {
+            logActivity('资产删除', `删除了资产: "${assetName}"`);
           }
-
-          const assetPath = path.join(__dirname, row.path);
-          const assetName = row.name;
-
-          // Second, delete the file from the filesystem
-          fs.unlink(assetPath, (fsErr) => {
-              if (fsErr) {
-                  console.error("Error deleting file:", fsErr);
-              }
-
-              // Third, delete the record from the database
-              const sql = 'DELETE FROM assets WHERE id = ?';
-              db.run(sql, [id], function(dbErr) {
-                  if (dbErr) {
-                      return res.status(500).json({ "error": dbErr.message });
-                  }
-                  if (this.changes > 0) {
-                      logActivity('资产删除', `删除了资产: "${assetName}"`);
-                  }
-                  res.json({ message: "Asset deleted successfully", changes: this.changes });
-              });
-          });
+          res.json({ message: "Asset deleted successfully", changes: this.changes });
+        });
       });
+    });
   });
 
 
@@ -478,8 +493,8 @@ module.exports = (db) => {
     let sql = "SELECT * FROM builds";
     let params = [];
     if (projectId) {
-        sql += " WHERE projectId = ?";
-        params.push(projectId);
+      sql += " WHERE projectId = ?";
+      params.push(projectId);
     }
     db.all(sql, params, (err, rows) => {
       if (err) {
@@ -498,7 +513,7 @@ module.exports = (db) => {
     }
     const sql = 'INSERT INTO builds (projectId, version, platform, status, duration) VALUES (?, ?, ?, ?, ?)';
     const params = [projectId, version, platform, status, duration];
-    db.run(sql, params, function(err) {
+    db.run(sql, params, function (err) {
       if (err) {
         res.status(500).json({ "error": err.message });
         return;
@@ -532,26 +547,22 @@ module.exports = (db) => {
 
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
-      const userRole = role || 'player'; // Default to 'player' if not specified
+      const userRole = role || 'player';
 
-      const sql = 'INSERT INTO users (username, password, email, role) VALUES (?, ?, ?, ?)';
-      db.run(sql, [username, hashedPassword, email, userRole], function(err) {
-        if (err) {
-          if (err.message.includes('UNIQUE constraint failed')) {
-            return res.status(409).json({ message: "Username or email already exists." });
-          }
-          return res.status(500).json({ "error": err.message });
-        }
-        logActivity('用户管理', `创建了新用户: "${username}" (角色: ${userRole})`);
-        res.status(201).json({
-          id: this.lastID,
-          username,
-          email,
-          role: userRole,
-          message: "User created successfully."
-        });
+      const result = await User.create(username, hashedPassword, email, userRole);
+
+      logActivity('用户管理', `创建了新用户: "${username}" (角色: ${userRole})`);
+      res.status(201).json({
+        id: result.id,
+        username,
+        email,
+        role: userRole,
+        message: "User created successfully."
       });
     } catch (error) {
+      if (error.message.includes('UNIQUE constraint failed')) {
+        return res.status(409).json({ message: "Username or email already exists." });
+      }
       res.status(500).json({ "error": error.message });
     }
   });
@@ -567,35 +578,30 @@ module.exports = (db) => {
 
     try {
       const hashedPassword = await bcrypt.hash(newPassword, 10);
-      const sql = 'UPDATE users SET password = ? WHERE id = ?';
-      db.run(sql, [hashedPassword, id], function(err) {
-        if (err) {
-          return res.status(500).json({ "error": err.message });
-        }
-        if (this.changes === 0) {
-          return res.status(404).json({ message: "User not found." });
-        }
-        logActivity('用户管理', `更新了用户 (ID: ${id}) 的密码。`);
-        res.json({ message: "Password updated successfully." });
-      });
+      const result = await User.updatePassword(id, hashedPassword);
+
+      if (result.changes === 0) {
+        return res.status(404).json({ message: "User not found." });
+      }
+      logActivity('用户管理', `更新了用户 (ID: ${id}) 的密码。`);
+      res.json({ message: "Password updated successfully." });
     } catch (error) {
       res.status(500).json({ "error": error.message });
     }
   });
 
   // GET all users (admin only)
-  app.get('/api/admin/users', (req, res) => {
-    db.all("SELECT id, username, email, role FROM users", [], (err, rows) => {
-      if (err) {
-        res.status(500).json({ "error": err.message });
-        return;
-      }
+  app.get('/api/admin/users', async (req, res) => {
+    try {
+      const rows = await User.findAll();
       res.json(rows);
-    });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
   // PUT (update) a user's details (admin only)
-  app.put('/api/admin/users/:id', (req, res) => {
+  app.put('/api/admin/users/:id', async (req, res) => {
     const { id } = req.params;
     const { username, email, role } = req.body;
 
@@ -603,36 +609,36 @@ module.exports = (db) => {
       return res.status(400).json({ message: "Username, email, and role are required." });
     }
 
-    const sql = `UPDATE users SET username = ?, email = ?, role = ? WHERE id = ?`;
-    db.run(sql, [username, email, role, id], function(err) {
-      if (err) {
-        if (err.message.includes('UNIQUE constraint failed')) {
-          return res.status(409).json({ message: "Username or email already exists." });
-        }
-        return res.status(500).json({ "error": err.message });
-      }
-      if (this.changes === 0) {
+    try {
+      const result = await User.updateProfile(id, username, email, role);
+
+      if (result.changes === 0) {
         return res.status(404).json({ message: "User not found." });
       }
       logActivity('用户管理', `更新了用户 (ID: ${id}) 的信息。`);
       res.json({ message: "User updated successfully." });
-    });
+    } catch (error) {
+      if (error.message.includes('UNIQUE constraint failed')) {
+        return res.status(409).json({ message: "Username or email already exists." });
+      }
+      res.status(500).json({ "error": error.message });
+    }
   });
 
   // DELETE a user (admin only)
-  app.delete('/api/admin/users/:id', (req, res) => {
+  app.delete('/api/admin/users/:id', async (req, res) => {
     const { id } = req.params;
+    try {
+      const result = await User.delete(id);
 
-    db.run('DELETE FROM users WHERE id = ?', [id], function(err) {
-      if (err) {
-        return res.status(500).json({ "error": err.message });
-      }
-      if (this.changes === 0) {
+      if (result.changes === 0) {
         return res.status(404).json({ message: "User not found." });
       }
       logActivity('用户管理', `删除了用户 (ID: ${id})。`);
       res.json({ message: "User deleted successfully." });
-    });
+    } catch (err) {
+      res.status(500).json({ "error": err.message });
+    }
   });
 
   // API for User Tables Metadata
@@ -820,7 +826,7 @@ module.exports = (db) => {
       console.log(`[DB-INSERT] Executing SQL: ${sql}`);
       console.log(`[DB-INSERT] With values: ${JSON.stringify(values)}`);
 
-      db.run(sql, values, function(insertErr) {
+      db.run(sql, values, function (insertErr) {
         if (insertErr) {
           console.error(`[DB-INSERT-ERROR] Failed to insert data into table "${actualTableName}": ${insertErr.message}`);
           return res.status(500).json({ error: `Failed to insert data into table "${actualTableName}": ${insertErr.message}` });

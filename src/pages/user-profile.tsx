@@ -78,7 +78,7 @@ const UserProfile: React.FC = () => {
 
       try {
         // Fetch User Profile
-        const profileResponse = await fetch(`http://localhost:3001/api/player/profile/${userId}`, { headers });
+        const profileResponse = await fetch(`http://localhost:13001/api/player/profile/${userId}`, { headers });
         if (profileResponse.ok) {
           const profileData: UserProfileData = await profileResponse.json();
           // Add placeholder data if not available from backend
@@ -99,7 +99,7 @@ const UserProfile: React.FC = () => {
         }
 
         // Fetch Game History
-        const historyResponse = await fetch(`http://localhost:3001/api/player/history/${userId}`, { headers });
+        const historyResponse = await fetch(`http://localhost:13001/api/player/history/${userId}`, { headers });
         if (historyResponse.ok) {
           const historyData: GameHistoryItem[] = await historyResponse.json();
           setGameHistory(historyData);
@@ -112,7 +112,7 @@ const UserProfile: React.FC = () => {
         }
 
         // Fetch Achievements
-        const achievementsResponse = await fetch(`http://localhost:3001/api/player/achievements/${userId}`, { headers });
+        const achievementsResponse = await fetch(`http://localhost:13001/api/player/achievements/${userId}`, { headers });
         if (achievementsResponse.ok) {
           const achievementsData: Achievement[] = await achievementsResponse.json();
           setAchievements(achievementsData);

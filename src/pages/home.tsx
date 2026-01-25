@@ -20,7 +20,7 @@ const Home: React.FC = () => {
     const fetchGames = async () => {
       try {
         // Fetch recently played games
-        const recentResponse = await fetch('http://localhost:3001/api/player/games/recent');
+        const recentResponse = await fetch('http://localhost:13001/api/player/games/recent');
         if (recentResponse.ok) {
           const data = await recentResponse.json();
           setRecentGames(data);
@@ -33,7 +33,7 @@ const Home: React.FC = () => {
         }
 
         // Fetch recommended games
-        const recommendedResponse = await fetch('http://localhost:3001/api/player/games/recommended');
+        const recommendedResponse = await fetch('http://localhost:13001/api/player/games/recommended');
         if (recommendedResponse.ok) {
           const data = await recommendedResponse.json();
           setRecommendedGames(data);

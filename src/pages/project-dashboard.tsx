@@ -1,59 +1,85 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useOutletContext, Link } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Code, Database, Image, CalendarCheck, ArrowLeft } from 'lucide-react'; // Import ArrowLeft icon
+import { ArrowRight, Code, Database, Image, CalendarCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useAuth } from '@/context/AuthContext';
 
 interface Activity {
   id: string;
   type: string;
   description: string;
-  timestamp: string; // Assuming backend returns ISO string
+  timestamp: string;
+}
+
+interface Project {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  lastUpdated?: string;
+}
+
+interface DashboardContext {
+  project: Project;
 }
 
 const ProjectDashboard: React.FC = () => {
-  const { projectId } = useParams<{ projectId: string }>();
+  const { project } = useOutletContext<DashboardContext>();
   const [assetCount, setAssetCount] = useState(0);
+  const [gameplayRuleCount, setGameplayRuleCount] = useState(0);
+  const [databaseTableCount, setDatabaseTableCount] = useState(0);
   const [recentActivities, setRecentActivities] = useState<Activity[]>([]);
   const { toast } = useToast();
-  const navigate = useNavigate(); // Initialize useNavigate
-
-  // Mock data for project details (will be fetched from /api/projects/:id in project-details.tsx)
-  const mockProjectDetails = {
-    id: projectId,
-    name: `项目 ${projectId}`,
-    description: `这是项目 ${projectId} 的仪表盘。在这里您可以快速了解项目的概况和关键数据。`,
-    createdAt: '2023-01-01',
-    lastUpdated: '2023-08-16',
-    // gameplayRuleCount and databaseTableCount are still mock as no direct backend API
-    gameplayRuleCount: 15,
-    databaseTableCount: 5,
-  };
+  const { token } = useAuth();
 
   useEffect(() => {
-    const fetchAssetCount = async () => {
+    if (!project?.id || !token) return;
+
+    const projectId = project.id;
+
+    const fetchCounts = async () => {
       try {
-        const response = await fetch(`http://localhost:3002/api/assets?projectId=${projectId}`);
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        const data = await response.json();
-        setAssetCount(data.length);
-      } catch (error) {
-        console.error("Failed to fetch asset count:", error);
-        toast({
-          title: "加载失败",
-          description: "无法加载资产数量。",
-          variant: "destructive",
+        // Fetch Assets Count
+        const assetsRes = await fetch(`http://localhost:13002/api/assets?projectId=${projectId}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
         });
+        if (assetsRes.ok) {
+          const assets = await assetsRes.json();
+          setAssetCount(assets.length);
+        }
+
+        // Fetch Gameplay Rules Count
+        const tasksRes = await fetch(`http://localhost:13002/api/tasks?projectId=${projectId}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (tasksRes.ok) {
+          const tasks = await tasksRes.json();
+          // Filter 'rule' or 'event' related tasks if needed, or just count all 'gameplay' items
+          // The current gameplay management page handles 'rule', 'event', 'script' types.
+          // The backend stores them as 'tasks'.
+          // We can just count all tasks for this project as a proxy for 'Gameplay Elements'
+          setGameplayRuleCount(tasks.length);
+        }
+
+        // Fetch Database Tables Count
+        const tablesRes = await fetch(`http://localhost:13002/api/user-tables/${projectId}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (tablesRes.ok) {
+          const tables = await tablesRes.json();
+          setDatabaseTableCount(tables.length);
+        }
+
+      } catch (error) {
+        console.error("Failed to fetch dashboard stats:", error);
       }
     };
 
     const fetchRecentActivities = async () => {
       try {
-        const response = await fetch('http://localhost:3002/api/activities');
+        const response = await fetch('http://localhost:13002/api/activities');
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -61,37 +87,35 @@ const ProjectDashboard: React.FC = () => {
         setRecentActivities(data);
       } catch (error) {
         console.error("Failed to fetch recent activities:", error);
-        toast({
-          title: "加载失败",
-          description: "无法加载最近活动。",
-          variant: "destructive",
-        });
       }
     };
 
-    fetchAssetCount();
+    fetchCounts();
     fetchRecentActivities();
-  }, [projectId, toast]);
+  }, [project, token]);
+
+  if (!project) {
+    return <div>Loading...</div>;
+  }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="mb-4">
-        <Button variant="ghost" onClick={() => navigate(-1)} className="text-gray-300 hover:text-white">
-          <ArrowLeft className="mr-2 h-4 w-4" /> 返回
-        </Button>
-      </div>
-      <Card className="bg-gray-800 text-white border-gray-700 shadow-lg mb-8">
+    <div className="space-y-6"> {/* Removed container class as it's inside a layout */}
+      <Card className="bg-gray-800 text-white border-gray-700 shadow-lg">
         <CardHeader>
-          <CardTitle className="text-3xl font-bold text-blue-400">项目 {mockProjectDetails.name} - 仪表盘</CardTitle>
-          <CardDescription className="text-gray-300">{mockProjectDetails.description}</CardDescription>
+          <CardTitle className="text-2xl font-bold text-blue-400">项目仪表盘</CardTitle>
+          <CardDescription className="text-gray-300">
+            欢迎回到 {project.name}。查看项目的实时状态和关键指标。
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-gray-400">创建日期: {mockProjectDetails.createdAt}</p>
-          <p className="text-sm text-gray-400">最近更新: {mockProjectDetails.lastUpdated}</p>
+          <div className="flex space-x-8 text-sm text-gray-400">
+            <p>创建日期: {new Date(project.createdAt).toLocaleDateString()}</p>
+            {project.lastUpdated && <p>最近更新: {project.lastUpdated}</p>}
+          </div>
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Key Statistics */}
         <Card className="bg-gradient-to-br from-blue-900 to-purple-900 text-white shadow-lg border-none">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -101,7 +125,7 @@ const ProjectDashboard: React.FC = () => {
           <CardContent>
             <div className="text-2xl font-bold">{assetCount}</div>
             <p className="text-xs text-gray-300">已上传的游戏资产</p>
-            <Link to={`/project/${projectId}/assets`}>
+            <Link to={`/admin/assets?projectId=${project.id}`}>
               <Button variant="link" className="text-blue-200 hover:text-blue-100 p-0 h-auto mt-2">
                 查看所有资产 <ArrowRight className="ml-1 h-3 w-3" />
               </Button>
@@ -115,9 +139,9 @@ const ProjectDashboard: React.FC = () => {
             <Code className="h-5 w-5 text-green-300" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockProjectDetails.gameplayRuleCount}</div>
+            <div className="text-2xl font-bold">{gameplayRuleCount}</div>
             <p className="text-xs text-gray-300">已定义的玩法逻辑</p>
-            <Link to={`/project/${projectId}/gameplay`}>
+            <Link to={`/admin/gameplay?projectId=${project.id}`}>
               <Button variant="link" className="text-green-200 hover:text-green-100 p-0 h-auto mt-2">
                 管理玩法 <ArrowRight className="ml-1 h-3 w-3" />
               </Button>
@@ -131,9 +155,9 @@ const ProjectDashboard: React.FC = () => {
             <Database className="h-5 w-5 text-red-300" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{mockProjectDetails.databaseTableCount}</div>
+            <div className="text-2xl font-bold">{databaseTableCount}</div>
             <p className="text-xs text-gray-300">已创建的数据库表</p>
-            <Link to={`/project/${projectId}/database`}>
+            <Link to={`/admin/database?projectId=${project.id}`}>
               <Button variant="link" className="text-red-200 hover:text-red-100 p-0 h-auto mt-2">
                 管理数据库 <ArrowRight className="ml-1 h-3 w-3" />
               </Button>
@@ -146,7 +170,7 @@ const ProjectDashboard: React.FC = () => {
       <Card className="bg-gray-800 text-white border-gray-700 shadow-lg">
         <CardHeader>
           <CardTitle className="text-xl font-bold text-gray-200">最近活动</CardTitle>
-          <CardDescription className="text-gray-400">项目内的最新操作记录。</CardDescription>
+          <CardDescription className="text-gray-400">平台内的最新操作记录。</CardDescription>
         </CardHeader>
         <CardContent>
           <ul className="space-y-4">
@@ -161,6 +185,9 @@ const ProjectDashboard: React.FC = () => {
                 </div>
               </li>
             ))}
+            {recentActivities.length === 0 && (
+              <li className="text-gray-500 italic">暂无活动记录</li>
+            )}
           </ul>
         </CardContent>
       </Card>

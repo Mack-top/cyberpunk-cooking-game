@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { ChefHat, Flame, Timer, Zap, Star, ArrowLeft } from "lucide-react";
+import { LiveFloatingWindow } from "@/components/live-hud/LiveFloatingWindow"; // Import HUD
+import { InteractiveTaskBar } from "@/components/live-hud/InteractiveTaskBar"; // Import HUD
 
 interface Recipe {
   id: string;
@@ -64,10 +66,10 @@ export function CookingScreen() {
       const tolerance = currentStepData.tolerance;
       const accuracy = Math.abs(stepProgress - target);
       const score = Math.max(0, 100 - (accuracy / tolerance) * 100);
-      
+
       setStepResults([...stepResults, score]);
       setIsActive(false);
-      
+
       if (currentStep < mockRecipe.steps.length - 1) {
         setTimeout(() => {
           setCurrentStep(currentStep + 1);
@@ -172,7 +174,7 @@ export function CookingScreen() {
           </CardHeader>
           <CardContent>
             <p className="text-gray-300 mb-4">{currentStepData.instruction}</p>
-            
+
             {/* 操作区域 */}
             <div className="space-y-4">
               <div className="text-center">
@@ -183,14 +185,14 @@ export function CookingScreen() {
 
               {/* 目标区域指示器 */}
               <div className="relative h-4 bg-gray-800 rounded-full overflow-hidden">
-                <div 
+                <div
                   className="absolute h-full bg-green-500/30 rounded-full"
                   style={{
                     left: `${Math.max(0, currentStepData.targetValue - currentStepData.tolerance)}%`,
                     width: `${currentStepData.tolerance * 2}%`
                   }}
                 />
-                <div 
+                <div
                   className="absolute w-1 h-full bg-green-400"
                   style={{ left: `${currentStepData.targetValue}%` }}
                 />
@@ -204,14 +206,14 @@ export function CookingScreen() {
 
         {/* 操作按钮 */}
         <div className="text-center">
-          <Button 
+          <Button
             size="lg"
-            className={`w-48 h-16 text-lg font-bold ${
-              isActive 
-                ? "bg-red-600 hover:bg-red-700 animate-pulse" 
-                : "bg-cyan-600 hover:bg-cyan-700"
-            }`}
+            className={`w-48 h-16 text-lg font-bold ${isActive
+              ? "bg-red-600 hover:bg-red-700 animate-pulse"
+              : "bg-cyan-600 hover:bg-cyan-700"
+              }`}
             onClick={handleCookingAction}
+            data-testid="cooking-action-btn"
           >
             {isActive ? (
               <>
@@ -242,6 +244,27 @@ export function CookingScreen() {
           </div>
         )}
       </main>
+
+      {/* Live HUD Overlays - Properly Layered */}
+      <div className="absolute top-24 right-4 z-50 pointer-events-none">
+        <LiveFloatingWindow
+          streamerName="CodeBuddy_Live"
+          viewerCount={1250}
+          likeCount={856}
+          className="pointer-events-auto" // Enable interactions for chat input
+        />
+      </div>
+
+      <div className="absolute top-24 left-4 z-50 pointer-events-none">
+        <InteractiveTaskBar
+          taskName={`完成: ${mockRecipe.name}`}
+          totalSteps={mockRecipe.steps.length}
+          currentSteps={currentStep}
+          rewardText={`${mockRecipe.reward} 信用点`}
+          className="pointer-events-auto"
+        />
+      </div>
+
     </div>
   );
 }

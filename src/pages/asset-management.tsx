@@ -54,7 +54,7 @@ const AssetManagement: React.FC = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:3002/api/projects', {
+        const response = await fetch('http://localhost:13002/api/projects', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -87,7 +87,7 @@ const AssetManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/assets?projectId=${selectedProjectId}`, {
+      const response = await fetch(`http://localhost:13002/api/assets?projectId=${selectedProjectId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -134,7 +134,7 @@ const AssetManagement: React.FC = () => {
     formData.append('projectId', selectedProjectId);
 
     try {
-      const response = await fetch('http://localhost:3002/api/assets/upload', {
+      const response = await fetch('http://localhost:13002/api/assets/upload', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -176,7 +176,7 @@ const AssetManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/assets/${id}`, {
+      const response = await fetch(`http://localhost:13002/api/assets/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,

@@ -18,7 +18,7 @@ const Login: React.FC = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch('http://localhost:3001/api/login', {
+      const response = await fetch('http://localhost:13001/api/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -30,7 +30,7 @@ const Login: React.FC = () => {
 
       if (response.ok) {
         // Use AuthContext's login function to store token and user info
-        login(data.token, data.user); 
+        login(data.token, data.user);
         toast({
           title: "登录成功",
           description: `欢迎回来, ${data.user.username}!`,
@@ -68,6 +68,7 @@ const Login: React.FC = () => {
               <Label htmlFor="username" className="text-gray-300">用户名</Label>
               <Input
                 id="username"
+                data-testid="login-username"
                 type="text"
                 placeholder="您的用户名"
                 value={username}
@@ -80,6 +81,7 @@ const Login: React.FC = () => {
               <Label htmlFor="password" className="text-gray-300">密码</Label>
               <Input
                 id="password"
+                data-testid="login-password"
                 type="password"
                 placeholder="您的密码"
                 value={password}
@@ -88,7 +90,7 @@ const Login: React.FC = () => {
                 className="bg-gray-700 border-gray-600 text-white focus:border-blue-500"
               />
             </div>
-            <Button type="submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+            <Button type="submit" data-testid="login-submit" className="w-full bg-blue-600 hover:bg-blue-700 text-white">
               登录
             </Button>
           </form>

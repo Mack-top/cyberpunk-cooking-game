@@ -22,14 +22,14 @@ const GameLibrary: React.FC = () => {
 
   const fetchGames = useCallback(async () => {
     try {
-      let url = 'http://localhost:3001/api/player/games';
+      let url = 'http://localhost:13001/api/player/games';
       const params = new URLSearchParams();
 
       if (searchQuery) {
-        url = 'http://localhost:3001/api/player/games/search';
+        url = 'http://localhost:13001/api/player/games/search';
         params.append('query', searchQuery);
       } else if (selectedGenre && selectedGenre !== '全部') {
-        url = 'http://localhost:3001/api/player/games/filter';
+        url = 'http://localhost:13001/api/player/games/filter';
         params.append('genre', selectedGenre);
       }
 

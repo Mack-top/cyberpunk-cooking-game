@@ -1,0 +1,312 @@
+{
+    "playerStats": {
+        "level": 42,
+        "experience": 8750,
+        "maxExperience": 10000,
+        "quantumCoins": 156789,
+        "reputation": 9847,
+        "deliveriesCompleted": 2847,
+        "perfectDeliveries": 1892,
+        "combatVictories": 756,
+        "distanceTraveled": 15420.7,
+        "averageRating": 4.8,
+        "favoriteVehicle": "量子摩托 MK-VII",
+        "specializations": [
+            "速度配送",
+            "战斗专家",
+            "隐秘行动"
+        ],
+        "ranking": "全国前 1%",
+        "achievements": 156,
+        "currentRank": "传奇配送员"
+    },
+    "availableMissions": [
+        {
+            "id": "mission-001",
+            "title": "紧急医疗配送",
+            "description": "将救命药物送到觉醒之城医疗中心，时间紧迫！",
+            "difficulty": "困难",
+            "reward": 5000,
+            "bonusReward": 2000,
+            "timeLimit": 15,
+            "distance": 8.5,
+            "riskLevel": "高",
+            "requirements": [
+                "等级30+",
+                "医疗许可"
+            ],
+            "specialConditions": [
+                "量子风暴",
+                "敌对势力活跃"
+            ],
+            "clientName": "觉醒之城医疗中心",
+            "clientRating": 4.9,
+            "packageType": "医疗用品",
+            "packageWeight": 2.3,
+            "fragile": true,
+            "temperature": "冷藏",
+            "priority": "紧急",
+            "route": [
+                "起点",
+                "检查站Alpha",
+                "医疗中心"
+            ],
+            "hazards": [
+                "量子辐射",
+                "敌对AI",
+                "交通管制"
+            ],
+            "weather": "量子风暴",
+            "traffic": "拥堵",
+            "estimatedTime": 12
+        },
+        {
+            "id": "mission-002",
+            "title": "秘密数据传输",
+            "description": "将加密数据包送到地下数据中心，避开企业监控",
+            "difficulty": "极难",
+            "reward": 8000,
+            "bonusReward": 4000,
+            "timeLimit": 20,
+            "distance": 12.8,
+            "riskLevel": "极高",
+            "requirements": [
+                "等级40+",
+                "隐秘专精",
+                "加密许可"
+            ],
+            "specialConditions": [
+                "企业巡逻",
+                "AI监控网络"
+            ],
+            "clientName": "数字游民联盟",
+            "clientRating": 4.7,
+            "packageType": "数据芯片",
+            "packageWeight": 0.1,
+            "fragile": true,
+            "temperature": "常温",
+            "priority": "机密",
+            "route": [
+                "起点",
+                "暗网节点",
+                "地下通道",
+                "数据中心"
+            ],
+            "hazards": [
+                "企业安保",
+                "AI追踪",
+                "网络攻击"
+            ],
+            "weather": "阴雨",
+            "traffic": "正常",
+            "estimatedTime": 18
+        },
+        {
+            "id": "mission-003",
+            "title": "量子美食配送",
+            "description": "将新鲜制作的量子拉面送到VIP客户手中",
+            "difficulty": "普通",
+            "reward": 2500,
+            "bonusReward": 1000,
+            "timeLimit": 10,
+            "distance": 4.2,
+            "riskLevel": "中",
+            "requirements": [
+                "等级15+",
+                "食品安全"
+            ],
+            "specialConditions": [
+                "保温要求",
+                "完美品质"
+            ],
+            "clientName": "量子美食",
+            "clientRating": 4.6,
+            "packageType": "热食",
+            "packageWeight": 1.8,
+            "fragile": false,
+            "temperature": "保温",
+            "priority": "标准",
+            "route": [
+                "起点",
+                "美食街",
+                "VIP住宅"
+            ],
+            "hazards": [
+                "交通拥堵",
+                "交通变化"
+            ],
+            "weather": "晴朗",
+            "traffic": "轻微",
+            "estimatedTime": 8
+        }
+    ],
+    "availableVehicles": [
+        {
+            "id": "quantum-bike-mk7",
+            "name": "量子摩托 MK-VII",
+            "type": "摩托车",
+            "speed": 95,
+            "armor": 60,
+            "stealth": 85,
+            "fuel": 70,
+            "specialAbilities": [
+                "量子跳跃",
+                "隐形模式",
+                "时间减速"
+            ],
+            "upgrades": [
+                "量子引擎",
+                "隐形涂层",
+                "时间操控"
+            ],
+            "condition": "优秀",
+            "maintenance": 92,
+            "insurance": "全保",
+            "cost": 500,
+            "description": "最先进的量子摩托车，配备时空操控技术"
+        }
+    ],
+    "achievements": [
+        {
+            "id": "speed-demon",
+            "name": "速度恶魔",
+            "description": "30秒内完成配送任务",
+            "progress": 100,
+            "unlocked": true,
+            "reward": "速度提升 +10%"
+        }
+    ],
+    "combatPlayer": {
+        "id": "player",
+        "name": "夜城配送员",
+        "level": 15,
+        "type": "player",
+        "health": 200,
+        "maxHealth": 200,
+        "shield": 100,
+        "maxShield": 100,
+        "energy": 100,
+        "maxEnergy": 100,
+        "attack": 25,
+        "defense": 10,
+        "speed": 15,
+        "actionGauge": 0,
+        "maxActionGauge": 100,
+        "accuracy": 90,
+        "evasion": 10,
+        "criticalRate": 15,
+        "criticalDamage": 150,
+        "abilities": [
+            {
+                "id": "s1",
+                "name": "等离子射击",
+                "description": "造成150%伤害",
+                "type": "attack",
+                "energyCost": 20,
+                "cooldown": 0,
+                "currentCooldown": 0,
+                "damage": 35,
+                "targetType": "单体敌人",
+                "icon": "🔫"
+            },
+            {
+                "id": "s2",
+                "name": "紧急护盾",
+                "description": "增加50点护盾",
+                "type": "buff",
+                "energyCost": 30,
+                "cooldown": 3,
+                "currentCooldown": 0,
+                "healing": 0,
+                "targetType": "自己",
+                "icon": "🛡️",
+                "effects": [
+                    {
+                        "id": "b1",
+                        "name": "护盾",
+                        "description": "",
+                        "type": "buff",
+                        "duration": 2,
+                        "currentDuration": 0,
+                        "stats": {
+                            "defense": 10
+                        },
+                        "icon": "🛡️"
+                    }
+                ]
+            },
+            {
+                "id": "s3",
+                "name": "治疗力场",
+                "description": "治疗VIP 50点生命",
+                "type": "heal",
+                "energyCost": 40,
+                "cooldown": 4,
+                "currentCooldown": 0,
+                "healing": 50,
+                "targetType": "单体队友",
+                "icon": "💊"
+            }
+        ],
+        "buffs": [],
+        "debuffs": []
+    },
+    "skillTree": {
+        "driving": {
+            "name": "驾驶技能",
+            "level": 18,
+            "experience": 8750,
+            "maxExperience": 10000,
+            "skills": [
+                {
+                    "name": "高速驾驶",
+                    "level": 5,
+                    "maxLevel": 5,
+                    "effect": "最高速度 +50%"
+                }
+            ]
+        },
+        "combat": {
+            "name": "战斗技能",
+            "level": 15,
+            "experience": 6420,
+            "maxExperience": 8000,
+            "skills": [
+                {
+                    "name": "武器精通",
+                    "level": 4,
+                    "maxLevel": 5,
+                    "effect": "武器伤害 +40%"
+                }
+            ]
+        },
+        "stealth": {
+            "name": "隐秘技能",
+            "level": 12,
+            "experience": 4890,
+            "maxExperience": 6500,
+            "skills": [
+                {
+                    "name": "隐身",
+                    "level": 3,
+                    "maxLevel": 5,
+                    "effect": "隐身时间 +30%"
+                }
+            ]
+        },
+        "technology": {
+            "name": "科技技能",
+            "level": 20,
+            "experience": 9950,
+            "maxExperience": 10500,
+            "skills": [
+                {
+                    "name": "黑客技能",
+                    "level": 5,
+                    "maxLevel": 5,
+                    "effect": "入侵成功+50%"
+                }
+            ]
+        }
+    }
+}

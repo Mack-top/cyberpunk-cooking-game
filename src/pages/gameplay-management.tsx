@@ -78,7 +78,7 @@ const GameplayManagement: React.FC = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:3002/api/projects', {
+        const response = await fetch('http://localhost:13002/api/projects', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -111,7 +111,7 @@ const GameplayManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/tasks?projectId=${selectedProjectId}`, {
+      const response = await fetch(`http://localhost:13002/api/tasks?projectId=${selectedProjectId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -247,7 +247,7 @@ const GameplayManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/tasks/${id}`, {
+      const response = await fetch(`http://localhost:13002/api/tasks/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,

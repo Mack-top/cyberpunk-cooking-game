@@ -1,0 +1,167 @@
+{
+    "master_chef": [
+        {
+            "id": "basic_cooking_training",
+            "title": "基础烹饪训练",
+            "description": "学习基本的烹饪技巧和食材处理",
+            "objectives": [
+                {
+                    "id": "chop_vegetables",
+                    "description": "切碎 10 种不同的蔬菜",
+                    "type": "craft",
+                    "target": "chopped_vegetables",
+                    "amount": 10,
+                    "current": 0,
+                    "completed": false
+                }
+            ],
+            "rewards": [
+                {
+                    "type": "skill",
+                    "value": "basic_knife_skills",
+                    "amount": 1
+                },
+                {
+                    "type": "experience",
+                    "value": "cooking",
+                    "amount": 100
+                }
+            ],
+            "difficulty": "easy",
+            "prerequisites": [],
+            "status": "available"
+        }
+    ],
+    "street_vendor": [
+        {
+            "id": "street_food_challenge",
+            "title": "街边美食挑战",
+            "description": "尝试制作各种街边美食",
+            "objectives": [
+                {
+                    "id": "make_street_food",
+                    "description": "制作 5 种不同的街边美食",
+                    "type": "craft",
+                    "target": "street_food_dishes",
+                    "amount": 5,
+                    "current": 0,
+                    "completed": false
+                }
+            ],
+            "rewards": [
+                {
+                    "type": "skill",
+                    "value": "street_food_cooking",
+                    "amount": 1
+                },
+                {
+                    "type": "currency",
+                    "value": "credits",
+                    "amount": 500
+                }
+            ],
+            "difficulty": "medium",
+            "prerequisites": [],
+            "status": "available"
+        }
+    ],
+    "quantum_scientist": [
+        {
+            "id": "quantum_experiment",
+            "title": "量子烹饪实验",
+            "description": "参与量子科学家的前沿烹饪实验",
+            "objectives": [
+                {
+                    "id": "prepare_quantum_ingredients",
+                    "description": "准备 3 种量子食材",
+                    "type": "collect",
+                    "target": "quantum_ingredients",
+                    "amount": 3,
+                    "current": 0,
+                    "completed": false
+                }
+            ],
+            "rewards": [
+                {
+                    "type": "skill",
+                    "value": "quantum_cooking",
+                    "amount": 1
+                },
+                {
+                    "type": "experience",
+                    "value": "science",
+                    "amount": 200
+                }
+            ],
+            "difficulty": "hard",
+            "prerequisites": [],
+            "status": "available"
+        }
+    ],
+    "cyber_merchant": [
+        {
+            "id": "big_business_deal",
+            "title": "大生意谈判",
+            "description": "与赛博商人进行一笔大生意谈判",
+            "objectives": [
+                {
+                    "id": "negotiate_deal",
+                    "description": "完成商业谈判",
+                    "type": "talk",
+                    "target": "deal_negotiation",
+                    "amount": 1,
+                    "current": 0,
+                    "completed": false
+                }
+            ],
+            "rewards": [
+                {
+                    "type": "currency",
+                    "value": "credits",
+                    "amount": 1000
+                },
+                {
+                    "type": "skill",
+                    "value": "business_negotiation",
+                    "amount": 1
+                }
+            ],
+            "difficulty": "medium",
+            "prerequisites": [],
+            "status": "available"
+        }
+    ],
+    "mysterious_stranger": [
+        {
+            "id": "world_truth_investigation",
+            "title": "世界真相调查",
+            "description": "调查这个世界的隐藏真相",
+            "objectives": [
+                {
+                    "id": "gather_evidence",
+                    "description": "收集 5 个真相证据",
+                    "type": "collect",
+                    "target": "truth_evidence",
+                    "amount": 5,
+                    "current": 0,
+                    "completed": false
+                }
+            ],
+            "rewards": [
+                {
+                    "type": "skill",
+                    "value": "truth_seeking",
+                    "amount": 1
+                },
+                {
+                    "type": "knowledge",
+                    "value": "world_truth",
+                    "amount": 1
+                }
+            ],
+            "difficulty": "expert",
+            "prerequisites": [],
+            "status": "available"
+        }
+    ]
+}

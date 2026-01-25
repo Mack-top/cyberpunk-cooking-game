@@ -29,7 +29,7 @@ const ProjectAssetsList: React.FC<ProjectAssetsListProps> = ({ projectId }) => {
 
   const fetchAssets = useCallback(async () => {
     try {
-      const response = await fetch(`http://localhost:3001/api/assets?projectId=${projectId}`);
+      const response = await fetch(`http://localhost:13002/api/assets?projectId=${projectId}`);
       if (!response.ok) throw new Error('Failed to fetch assets');
       const data = await response.json();
       setAssets(data);
@@ -47,7 +47,7 @@ const ProjectAssetsList: React.FC<ProjectAssetsListProps> = ({ projectId }) => {
   const handleDeleteAsset = async (assetId: number) => {
     if (!window.confirm("确定要删除此资产吗？")) return;
     try {
-      const response = await fetch(`http://localhost:3001/api/assets/${assetId}`, {
+      const response = await fetch(`http://localhost:13002/api/assets/${assetId}`, {
         method: 'DELETE',
       });
       if (!response.ok) throw new Error('Failed to delete asset');
@@ -84,7 +84,7 @@ const ProjectAssetsList: React.FC<ProjectAssetsListProps> = ({ projectId }) => {
               {assets.map((asset) => (
                 <TableRow key={asset.id} className="border-gray-600">
                   <TableCell className="font-medium text-gray-200">
-                    <a href={`http://localhost:3001${asset.path}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+                    <a href={`http://localhost:13002${asset.path}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
                       {asset.name}
                     </a>
                   </TableCell>
@@ -148,7 +148,7 @@ const AddAssetForm: React.FC<AddAssetFormProps> = ({ projectId, onAssetUploaded,
     formData.append('projectId', projectId); // Append projectId
 
     try {
-      const response = await fetch("http://localhost:3001/api/assets/upload", {
+      const response = await fetch("http://localhost:13002/api/assets/upload", {
         method: 'POST',
         body: formData,
       });

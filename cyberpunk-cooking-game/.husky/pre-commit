@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# 运行类型检查
+npm run type-check
+
+# 运行 ESLint 检查
+npm run lint
+
+# 运行测试
+npm run test
+
+# 格式化代码
+npm run format 

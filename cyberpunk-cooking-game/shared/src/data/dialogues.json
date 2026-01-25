@@ -1,0 +1,420 @@
+{
+    "master_chef": [
+        {
+            "id": "greeting",
+            "text": "欢迎来到我的厨房。我是大师傅，这里传承着古老的烹饪技艺。",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我想学习烹饪",
+                    "effects": [
+                        {
+                            "type": "relationship",
+                            "target": "master_chef",
+                            "value": 5
+                        }
+                    ],
+                    "nextNode": "learning_interest"
+                },
+                {
+                    "text": "有什么特别的菜谱吗？",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "special_recipes"
+                        }
+                    ],
+                    "nextNode": "special_recipes"
+                },
+                {
+                    "text": "我想了解你的故事",
+                    "effects": [
+                        {
+                            "type": "relationship",
+                            "target": "master_chef",
+                            "value": 3
+                        }
+                    ],
+                    "nextNode": "personal_story"
+                },
+                {
+                    "text": "再见",
+                    "effects": [],
+                    "nextNode": "farewell"
+                }
+            ],
+            "actions": []
+        },
+        {
+            "id": "learning_interest",
+            "text": "很好！学习烹饪需要耐心和专注。你现在的水平如何？",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我是初学者",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "basic_cooking_training"
+                        }
+                    ],
+                    "nextNode": "beginner_path"
+                },
+                {
+                    "text": "我有一些基础",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "intermediate_cooking_training"
+                        }
+                    ],
+                    "nextNode": "intermediate_path"
+                },
+                {
+                    "text": "我是经验丰富的厨师",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "advanced_cooking_training"
+                        }
+                    ],
+                    "nextNode": "advanced_path"
+                }
+            ],
+            "actions": []
+        },
+        {
+            "id": "beginner_path",
+            "text": "初学者需要从基础开始。我会教你切菜、调味和火候控制。准备好接受严格的训练了吗？",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "准备好了，请严格要求我",
+                    "effects": [
+                        {
+                            "type": "relationship",
+                            "target": "master_chef",
+                            "value": 8
+                        },
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "strict_training"
+                        }
+                    ],
+                    "nextNode": "strict_training_start"
+                },
+                {
+                    "text": "我希望循序渐进地学习",
+                    "effects": [
+                        {
+                            "type": "relationship",
+                            "target": "master_chef",
+                            "value": 5
+                        },
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "gentle_training"
+                        }
+                    ],
+                    "nextNode": "gentle_training_start"
+                }
+            ],
+            "actions": []
+        },
+        {
+            "id": "special_recipes",
+            "text": "我确实有一些珍贵的菜谱，但只有真正热爱烹饪的人才能得到。你愿意证明自己的诚意吗？",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我愿意做任何事来证明",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "prove_devotion"
+                        }
+                    ],
+                    "nextNode": "prove_devotion_start"
+                },
+                {
+                    "text": "我想先了解这些菜谱的价值",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "recipe_values"
+                        }
+                    ],
+                    "nextNode": "recipe_values_info"
+                }
+            ],
+            "actions": []
+        },
+        {
+            "id": "personal_story",
+            "text": "我的故事...说来话长。我曾经是帝国宫廷的首席厨师，经历过那场改变一切的革命。你想听哪部分？",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我想听你在宫廷的经历",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "imperial_court"
+                        }
+                    ],
+                    "nextNode": "imperial_court_story"
+                },
+                {
+                    "text": "我想了解革命期间发生了什么",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "revolution_period"
+                        }
+                    ],
+                    "nextNode": "revolution_story"
+                },
+                {
+                    "text": "我想知道你现在为什么在这里",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "current_purpose"
+                        }
+                    ],
+                    "nextNode": "current_purpose_story"
+                }
+            ],
+            "actions": []
+        }
+    ],
+    "street_vendor": [
+        {
+            "id": "greeting",
+            "text": "嘿！来尝尝我的街边美食吧！保证让你满意！",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "有什么推荐？",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "street_food_recommendations"
+                        }
+                    ],
+                    "nextNode": "recommendations"
+                },
+                {
+                    "text": "价格怎么样？",
+                    "effects": [],
+                    "nextNode": "pricing"
+                },
+                {
+                    "text": "我想了解你的故事",
+                    "effects": [
+                        {
+                            "type": "relationship",
+                            "target": "street_vendor",
+                            "value": 3
+                        }
+                    ],
+                    "nextNode": "vendor_story"
+                },
+                {
+                    "text": "我想学习制作街边美食",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "learn_street_food"
+                        }
+                    ],
+                    "nextNode": "learn_street_food_start"
+                }
+            ],
+            "actions": []
+        },
+        {
+            "id": "recommendations",
+            "text": "我的招牌菜是赛博拉面！用纳米调料和量子汤底，还有特制的赛博肉片。不过...你最好先告诉我你的口味偏好。",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我喜欢重口味",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "spicy_challenge"
+                        }
+                    ],
+                    "nextNode": "spicy_challenge_start"
+                },
+                {
+                    "text": "我喜欢清淡的",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "mild_preference"
+                        }
+                    ],
+                    "nextNode": "mild_preference_start"
+                },
+                {
+                    "text": "我想尝试最受欢迎的",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "popular_choice"
+                        }
+                    ],
+                    "nextNode": "popular_choice_start"
+                }
+            ],
+            "actions": []
+        }
+    ],
+    "quantum_scientist": [
+        {
+            "id": "greeting",
+            "text": "啊！又一个对量子烹饪感兴趣的灵魂！欢迎来到我的实验室，这里正在进行最前沿的烹饪实验。",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我想了解量子烹饪",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "quantum_cooking_basics"
+                        }
+                    ],
+                    "nextNode": "quantum_cooking_intro"
+                },
+                {
+                    "text": "我想参与实验",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "quantum_experiment"
+                        }
+                    ],
+                    "nextNode": "experiment_participation"
+                },
+                {
+                    "text": "我想了解你的研究",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "research_topics"
+                        }
+                    ],
+                    "nextNode": "research_discussion"
+                }
+            ],
+            "actions": []
+        }
+    ],
+    "cyber_merchant": [
+        {
+            "id": "greeting",
+            "text": "欢迎来到奢华市场！我是赛博商人，这里有你想要的一切高端食材和稀有菜谱。",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "我想看看有什么稀有食材",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "rare_ingredients_catalog"
+                        }
+                    ],
+                    "nextNode": "rare_ingredients_showcase"
+                },
+                {
+                    "text": "我想了解高端菜谱",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "luxury_recipes"
+                        }
+                    ],
+                    "nextNode": "luxury_recipes_showcase"
+                },
+                {
+                    "text": "我想谈一笔大生意",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "big_business_deal"
+                        }
+                    ],
+                    "nextNode": "business_negotiation"
+                }
+            ],
+            "actions": []
+        }
+    ],
+    "mysterious_stranger": [
+        {
+            "id": "greeting",
+            "text": "...你终于来了。我一直在等你，虽然你可能不知道自己在等什么。",
+            "conditions": [],
+            "responses": [
+                {
+                    "text": "你是谁？",
+                    "effects": [
+                        {
+                            "type": "knowledge",
+                            "target": "player",
+                            "value": "stranger_identity"
+                        }
+                    ],
+                    "nextNode": "identity_revelation"
+                },
+                {
+                    "text": "我想了解这个世界的真相",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "world_truth_investigation"
+                        }
+                    ],
+                    "nextNode": "truth_investigation_start"
+                },
+                {
+                    "text": "我想学习禁忌的烹饪技巧",
+                    "effects": [
+                        {
+                            "type": "quest",
+                            "target": "player",
+                            "value": "forbidden_cooking_learning"
+                        }
+                    ],
+                    "nextNode": "forbidden_cooking_start"
+                }
+            ],
+            "actions": []
+        }
+    ]
+}

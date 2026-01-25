@@ -39,7 +39,7 @@ const TaskBoard: React.FC<TaskBoardProps> = ({ projectId }) => {
   useEffect(() => {
     const fetchTasks = async () => {
       try {
-        const response = await fetch(`http://localhost:3001/api/tasks?projectId=${projectId}`);
+        const response = await fetch(`http://localhost:13002/api/tasks?projectId=${projectId}`);
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -73,7 +73,7 @@ const TaskBoard: React.FC<TaskBoardProps> = ({ projectId }) => {
     }
 
     try {
-      const response = await fetch("http://localhost:3001/api/tasks", {
+      const response = await fetch("http://localhost:13002/api/tasks", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

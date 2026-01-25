@@ -17,7 +17,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requiredRole 
     return <Navigate to="/login" replace />;
   }
 
-  if (requiredRole && userRole !== requiredRole) {
+  // Allow admins to access all routes (superuser behavior)
+  if (requiredRole && userRole !== requiredRole && userRole !== 'admin') {
     // User is authenticated but does not have the required role
     // Redirect to a default page or an unauthorized page
     // For now, let's redirect to home for players, or login for admins trying to access player content

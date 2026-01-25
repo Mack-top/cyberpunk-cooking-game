@@ -32,7 +32,7 @@ const BuildHistoryList: React.FC<BuildHistoryListProps> = ({ projectId }) => {
 
   const fetchBuilds = useCallback(async () => {
     try {
-      const response = await fetch(`http://localhost:3001/api/builds?projectId=${projectId}`);
+      const response = await fetch(`http://localhost:13002/api/builds?projectId=${projectId}`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

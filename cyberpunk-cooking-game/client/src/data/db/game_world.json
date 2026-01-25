@@ -1,0 +1,206 @@
+{
+    "factions": [
+        {
+            "id": "quantum-corp",
+            "name": "量子集团",
+            "description": "掌控城市核心科技的超级企业",
+            "backstory": "量子集团是2087年最强大的科技企业，掌握着量子计算、时空传输等尖端技术。他们相信科技能够解决一切问题，致力于创造一个完全数字化的未来世界。作为他们的合作伙伴，你将获得最先进的配送设备和技术支持",
+            "icon": "⚛️",
+            "color": "from-cyan-400 to-blue-500",
+            "bgColor": "bg-cyan-600/20",
+            "borderColor": "border-cyan-500/50",
+            "reputation": 1250,
+            "maxReputation": 10000,
+            "level": 3,
+            "unlocked": true,
+            "requiredLevel": 1,
+            "rivals": [
+                "shadow-syndicate",
+                "neo-rebels"
+            ],
+            "allies": [
+                "data-merchants"
+            ],
+            "benefits": [
+                {
+                    "id": "tech-discount",
+                    "name": "科技装备折扣",
+                    "description": "购买科技类装备享20%折扣",
+                    "type": "折扣",
+                    "value": "20%",
+                    "unlocked": true,
+                    "requiredLevel": 1
+                },
+                {
+                    "id": "quantum-boost",
+                    "name": "量子加速",
+                    "description": "配送速度提升15%",
+                    "type": "技能",
+                    "value": "+15%",
+                    "unlocked": true,
+                    "requiredLevel": 2
+                }
+            ],
+            "missions": [
+                {
+                    "id": "tech-delivery",
+                    "name": "量子设备配送",
+                    "description": "将最新的量子设备安全送达研发中心",
+                    "objective": "在30分钟内完成3次高科技设备配送",
+                    "reward": 800,
+                    "reputationReward": 200,
+                    "difficulty": 3,
+                    "timeLimit": 30,
+                    "completed": false,
+                    "available": true
+                }
+            ]
+        },
+        {
+            "id": "shadow-syndicate",
+            "name": "暗影财团",
+            "description": "控制地下经济的神秘组织",
+            "backstory": "暗影财团是夜城最神秘的势力，他们控制着黑市交易、信息买卖和地下经济。没有人知道他们的真正领导者是谁，但每个人都知道他们的影响力遍布城市的每个角落。加入他们意味着你将获得独特的地下资源和秘密通道",
+            "icon": "🕶️",
+            "color": "from-purple-500 to-indigo-600",
+            "bgColor": "bg-purple-600/20",
+            "borderColor": "border-purple-500/50",
+            "reputation": 800,
+            "maxReputation": 10000,
+            "level": 2,
+            "unlocked": true,
+            "requiredLevel": 5,
+            "rivals": [
+                "quantum-corp",
+                "city-guard"
+            ],
+            "allies": [
+                "neo-rebels"
+            ],
+            "benefits": [
+                {
+                    "id": "black-market",
+                    "name": "黑市通行证",
+                    "description": "可以进入黑市购买稀有物品",
+                    "type": "特权",
+                    "value": "通行证",
+                    "unlocked": true,
+                    "requiredLevel": 1
+                }
+            ],
+            "missions": [
+                {
+                    "id": "shadow-delivery",
+                    "name": "秘密配送",
+                    "description": "在不被发现的情况下完成神秘包裹的配送",
+                    "objective": "使用隐蔽路线完成5次秘密配送",
+                    "reward": 1200,
+                    "reputationReward": 300,
+                    "difficulty": 4,
+                    "timeLimit": 45,
+                    "completed": false,
+                    "available": true
+                }
+            ]
+        }
+    ],
+    "monsters": [
+        {
+            "id": "m_toxic_sludge",
+            "name": "剧毒淤泥怪",
+            "category": "environmental",
+            "health": 120,
+            "attack": 15,
+            "defense": 5,
+            "speed": 8,
+            "energy": 100,
+            "weaknesses": [
+                "fire"
+            ],
+            "resistances": [
+                "water",
+                "poison"
+            ]
+        },
+        {
+            "id": "m_quantum_storm",
+            "name": "微型量子风暴",
+            "category": "environmental",
+            "health": 80,
+            "attack": 25,
+            "defense": 0,
+            "speed": 20,
+            "energy": 150,
+            "weaknesses": [
+                "emp"
+            ],
+            "resistances": [
+                "physical"
+            ]
+        },
+        {
+            "id": "m_rogue_drone",
+            "name": "失控安保无人机",
+            "category": "cybernetic",
+            "health": 60,
+            "attack": 20,
+            "defense": 10,
+            "speed": 25,
+            "energy": 80,
+            "weaknesses": [
+                "emp",
+                "hack"
+            ],
+            "resistances": [
+                "chemical"
+            ]
+        }
+    ],
+    "sectors": [
+        {
+            "id": "sector-alpha",
+            "name": "霓虹枢纽",
+            "description": "城市的核心地带，充满了流光溢彩的霓虹灯和高层建筑。",
+            "threatLevel": 0.2,
+            "unlocked": true,
+            "locations": [
+                {
+                    "coords": {
+                        "x": 20,
+                        "y": 30
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sector-beta",
+            "name": "废土边缘",
+            "description": "城市的废弃边缘，由帮派和拾荒者统治。",
+            "threatLevel": 0.5,
+            "unlocked": false,
+            "locations": [
+                {
+                    "coords": {
+                        "x": 70,
+                        "y": 45
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sector-gamma",
+            "name": "浮空平台",
+            "description": "上流社会的居住区，只有获得授权的人才能进入。",
+            "threatLevel": 0.8,
+            "unlocked": false,
+            "locations": [
+                {
+                    "coords": {
+                        "x": 40,
+                        "y": 80
+                    }
+                }
+            ]
+        }
+    ]
+}

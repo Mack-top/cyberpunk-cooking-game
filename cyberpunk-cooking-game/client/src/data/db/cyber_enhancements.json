@@ -1,0 +1,248 @@
+{
+    "playerData": {
+        "credits": 125000,
+        "cyber_tolerance": 85,
+        "neural_capacity": 70,
+        "installed_mods": [
+            {
+                "id": "neural_proc_7",
+                "name": "神经处理Mk-VII",
+                "level": 3,
+                "stability": 94,
+                "runtime": "2847小时",
+                "power_consumption": 12,
+                "current_effects": [
+                    "反应速度 +25%",
+                    "数据处理 +40%",
+                    "多任务处理 +30%"
+                ]
+            },
+            {
+                "id": "optic_enhance_2",
+                "name": "光学增强v2.1",
+                "level": 2,
+                "stability": 88,
+                "runtime": "1523小时",
+                "power_consumption": 8,
+                "current_effects": [
+                    "视觉增强 +35%",
+                    "夜视能力",
+                    "目标锁定 +20%"
+                ]
+            }
+        ]
+    },
+    "cyberImplants": [
+        {
+            "id": "neural_processor_mk8",
+            "name": "神经处理Mk-VIII",
+            "type": "神经系统",
+            "rarity": "传奇",
+            "description": "最新一代神经处理芯片，集成量子计算核心，可大幅提升认知能力和反应速度",
+            "effects": [
+                "反应速度提升 40%",
+                "记忆容量增加 300%",
+                "多任务处理能力 +50%",
+                "抗干扰能力 +25%"
+            ],
+            "price": 85000,
+            "requirements": [
+                "神经兼容80",
+                "已安装基础神经接口",
+                "信用等级 A+"
+            ],
+            "installed": false,
+            "condition": 100,
+            "power_consumption": 15,
+            "heat_generation": 8,
+            "malfunction_chance": 2
+        },
+        {
+            "id": "optical_enhancer_pro",
+            "name": "光学增强Pro",
+            "type": "视觉系统",
+            "rarity": "史诗",
+            "description": "军用级光学增强系统，提供全光谱视觉和高级目标识别功能",
+            "effects": [
+                "视觉敏锐 +60%",
+                "红外/紫外视觉",
+                "目标追踪系统",
+                "弱光环境适应 +80%"
+            ],
+            "price": 45000,
+            "requirements": [
+                "视神经兼容性检测",
+                "基础光学改造"
+            ],
+            "installed": false,
+            "condition": 100,
+            "power_consumption": 10,
+            "heat_generation": 5,
+            "malfunction_chance": 3
+        },
+        {
+            "id": "subdermal_armor_v3",
+            "name": "皮下装甲 v3.0",
+            "type": "防护系统",
+            "rarity": "稀有",
+            "description": "纳米纤维编织的皮下防护层，提供优秀的物理和能量防护",
+            "effects": [
+                "物理伤害减免 +35%",
+                "能量伤害减免 +20%",
+                "毒素抗性 +40%",
+                "温度适应性增强"
+            ],
+            "price": 32000,
+            "requirements": [
+                "皮肤兼容性测试",
+                "免疫系统评估"
+            ],
+            "installed": false,
+            "condition": 100,
+            "power_consumption": 5,
+            "heat_generation": 3,
+            "malfunction_chance": 1
+        },
+        {
+            "id": "cardiac_booster",
+            "name": "心脏增压器",
+            "type": "循环系统",
+            "rarity": "稀有",
+            "description": "人工心脏辅助装置，显著提升体能和耐力表现",
+            "effects": [
+                "体力恢复速度 +50%",
+                "耐力上限 +40%",
+                "氧气利用效率 +30%",
+                "毒素代谢 +25%"
+            ],
+            "price": 28000,
+            "requirements": [
+                "心血管系统评估",
+                "手术风险评估"
+            ],
+            "installed": false,
+            "condition": 100,
+            "power_consumption": 8,
+            "heat_generation": 6,
+            "malfunction_chance": 4
+        }
+    ],
+    "bodyMods": [
+        {
+            "id": "muscle_fiber_enhancement",
+            "name": "肌纤维强化",
+            "type": "肌肉系统",
+            "rarity": "史诗",
+            "description": "通过纳米机械强化肌肉纤维，大幅提升力量和爆发力",
+            "effects": [
+                "力量增幅 +45%",
+                "爆发力提升 +35%",
+                "肌肉耐力 +30%",
+                "负重能力 +50%"
+            ],
+            "price": 55000,
+            "requirements": [
+                "肌肉组织兼容性",
+                "骨骼强度评估"
+            ],
+            "installed": false,
+            "treatment_time": "6-8小时",
+            "recovery_time": "2-3个月"
+        },
+        {
+            "id": "bone_density_mod",
+            "name": "骨密度改造",
+            "type": "骨骼系统",
+            "rarity": "稀有",
+            "description": "使用钛合金纳米粒子强化骨骼结构，提供卓越的抗冲击能力",
+            "effects": [
+                "骨骼强度 +60%",
+                "抗冲击能力 +40%",
+                "骨折恢复 +80%",
+                "负重承受 +45%"
+            ],
+            "price": 38000,
+            "requirements": [
+                "骨密度检测",
+                "钙质代谢评估"
+            ],
+            "installed": false,
+            "treatment_time": "4-6小时",
+            "recovery_time": "3-4个月"
+        },
+        {
+            "id": "neural_reflex_boost",
+            "name": "神经反射增强",
+            "type": "神经系统",
+            "rarity": "传奇",
+            "description": "优化神经传导路径，极大提升反应速度和协调性",
+            "effects": [
+                "反应时间 -40%",
+                "手眼协调 +50%",
+                "平衡 +35%",
+                "精细动作控制 +45%"
+            ],
+            "price": 72000,
+            "requirements": [
+                "神经传导测试",
+                "脑电图分析",
+                "运动协调评估"
+            ],
+            "installed": false,
+            "treatment_time": "8-12小时",
+            "recovery_time": "4-6个月"
+        }
+    ],
+    "experimentalMods": [
+        {
+            "id": "quantum_consciousness",
+            "name": "量子意识扩展",
+            "type": "意识系统",
+            "rarity": "神话",
+            "description": "实验性量子意识增强技术，可能解锁人类意识的新维度。风险极高",
+            "effects": [
+                "意识处理能力 +200%",
+                "多维度思维模式",
+                "量子直觉感知",
+                "时间感知扭曲"
+            ],
+            "price": 500000,
+            "requirements": [
+                "量子兼容性测试",
+                "意识稳定性评估",
+                "特殊许可"
+            ],
+            "installed": false,
+            "success_rate": 15,
+            "rejection_risk": 60,
+            "treatment_time": "24-48小时",
+            "recovery_time": "6-12个月",
+            "available": false
+        },
+        {
+            "id": "synthetic_telepathy",
+            "name": "合成心灵感应",
+            "type": "通讯系统",
+            "rarity": "神话",
+            "description": "通过量子纠缠原理实现的人工心灵感应能力。成功率极低，风险巨大",
+            "effects": [
+                "直接意识通讯",
+                "情感共鸣感知",
+                "思维模式分析",
+                "集体意识接入"
+            ],
+            "price": 750000,
+            "requirements": [
+                "量子脑波同步",
+                "神经网络映射",
+                "伦理委员会批准"
+            ],
+            "installed": false,
+            "success_rate": 8,
+            "rejection_risk": 75,
+            "treatment_time": "48-72小时",
+            "recovery_time": "12-24个月",
+            "available": false
+        }
+    ]
+}

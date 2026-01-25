@@ -35,7 +35,7 @@ const DatabaseManagement: React.FC = () => {
   const [tableName, setTableName] = useState('');
   const [tableDescription, setTableDescription] = useState('');
   const [tableFields, setTableFields] = useState<{ name: string; type: string }[]>([{ name: '', type: '' }]);
-  
+
   // State for viewing records
   const [isViewRecordsDialogOpen, setIsViewRecordsDialogOpen] = useState(false);
   const [viewingTableData, setViewingTableData] = useState<any[]>([]);
@@ -55,7 +55,7 @@ const DatabaseManagement: React.FC = () => {
   useEffect(() => {
     const fetchProjects = async () => {
       try {
-        const response = await fetch('http://localhost:3002/api/projects', {
+        const response = await fetch('http://localhost:13002/api/projects', {
           headers: {
             'Authorization': `Bearer ${token}`,
           },
@@ -88,7 +88,7 @@ const DatabaseManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/user-tables/${selectedProjectId}`, {
+      const response = await fetch(`http://localhost:13002/api/user-tables/${selectedProjectId}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
         },
@@ -251,7 +251,7 @@ const DatabaseManagement: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3002/api/user-tables/${id}`, {
+      const response = await fetch(`http://localhost:13002/api/user-tables/${id}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`,

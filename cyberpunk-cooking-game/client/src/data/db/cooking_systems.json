@@ -1,0 +1,44 @@
+{
+    "cookingSteps": [
+        {
+            "step": 1,
+            "action": "切菜",
+            "instruction": "将食材切成均匀的小块，保持一致的大小",
+            "targetValue": 80,
+            "tolerance": 10,
+            "minigame": "timing",
+            "icon": "🔪",
+            "name": "精确切割"
+        },
+        {
+            "step": 2,
+            "action": "调味",
+            "instruction": "按照配方添加调料，注意调料的比例和顺序",
+            "targetValue": 75,
+            "tolerance": 15,
+            "minigame": "rhythm",
+            "icon": "🧂",
+            "name": "节拍调味"
+        },
+        {
+            "step": 3,
+            "action": "火候",
+            "instruction": "控制火候，保持适当的温度进行烹饪",
+            "targetValue": 85,
+            "tolerance": 8,
+            "minigame": "precision",
+            "icon": "🔥",
+            "name": "温度控制"
+        },
+        {
+            "step": 4,
+            "action": "装盘",
+            "instruction": "精心摆盘，展现菜品的美感和层次",
+            "targetValue": 90,
+            "tolerance": 12,
+            "minigame": "sequence",
+            "icon": "🍽",
+            "name": "艺术摆盘"
+        }
+    ]
+}

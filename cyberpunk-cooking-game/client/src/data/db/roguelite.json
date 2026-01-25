@@ -1,0 +1,542 @@
+{
+    "dailyChallengeConfig": {
+        "resetHour": 4,
+        "maxModifiersPerDay": 4,
+        "difficultyScaling": {
+            "baseModifiers": 2,
+            "modifiersPerWeek": 1,
+            "maxDifficulty": 5
+        },
+        "completionRewardMultiplier": {
+            "perfect": 2.0,
+            "good": 1.5,
+            "normal": 1.0
+        }
+    },
+    "abyssConfig": {
+        "startingLives": 3,
+        "maxLives": 5,
+        "floorsPerModifier": 5,
+        "bossFloorInterval": 10,
+        "rewardScaling": {
+            "baseCoins": 100,
+            "coinsPerFloor": 50,
+            "shardsPerTenFloors": 1,
+            "pointsPerFiveFloors": 1
+        },
+        "difficultyScaling": {
+            "healthPerFloor": 1.05,
+            "damagePerFloor": 1.03,
+            "speedPerFloor": 1.01
+        }
+    },
+    "challengeModifiers": [
+        {
+            "id": "acid_rain",
+            "name": "酸雨倾盆",
+            "description": "酸雨持续对玩家造成伤害",
+            "category": "environment",
+            "rarity": "common",
+            "icon": "🌧️",
+            "effects": [
+                {
+                    "type": "dot_damage",
+                    "target": "player",
+                    "value": 5
+                }
+            ]
+        },
+        {
+            "id": "emp_storm",
+            "name": "EMP 风暴",
+            "description": "义体能力效果降低 50%",
+            "category": "environment",
+            "rarity": "uncommon",
+            "icon": "⚡",
+            "effects": [
+                {
+                    "type": "ability_reduction",
+                    "target": "cyberware",
+                    "value": 0.5
+                }
+            ]
+        },
+        {
+            "id": "dense_fog",
+            "name": "浓雾弥漫",
+            "description": "能见度大幅降低，敌人偷袭概率提升",
+            "category": "environment",
+            "rarity": "common",
+            "icon": "🌫️",
+            "effects": [
+                {
+                    "type": "visibility",
+                    "target": "environment",
+                    "value": 0.4
+                },
+                {
+                    "type": "ambush_chance",
+                    "target": "enemy",
+                    "value": 0.3
+                }
+            ]
+        },
+        {
+            "id": "quantum_flux",
+            "name": "量子涨落",
+            "description": "时空不稳定，所有时间限制缩短 30%",
+            "category": "environment",
+            "rarity": "rare",
+            "icon": "🌀",
+            "effects": [
+                {
+                    "type": "time_limit",
+                    "target": "all",
+                    "value": 0.7
+                }
+            ]
+        },
+        {
+            "id": "neon_overload",
+            "name": "霓虹过载",
+            "description": "强烈的霓虹灯光导致眩晕，攻击准确度下降 20%",
+            "category": "environment",
+            "rarity": "common",
+            "icon": "💡",
+            "effects": [
+                {
+                    "type": "accuracy",
+                    "target": "player",
+                    "value": -0.2
+                }
+            ]
+        },
+        {
+            "id": "elite_swarm",
+            "name": "精英狂潮",
+            "description": "精英敌人出现概率翻倍",
+            "category": "enemy",
+            "rarity": "uncommon",
+            "icon": "👹",
+            "effects": [
+                {
+                    "type": "elite_spawn",
+                    "target": "enemy",
+                    "value": 2.0
+                }
+            ]
+        },
+        {
+            "id": "armored_foes",
+            "name": "重甲之敌",
+            "description": "所有敌人防御力提升 50%",
+            "category": "enemy",
+            "rarity": "common",
+            "icon": "🛡️",
+            "effects": [
+                {
+                    "type": "defense",
+                    "target": "enemy",
+                    "value": 1.5
+                }
+            ]
+        },
+        {
+            "id": "berserker_rage",
+            "name": "狂暴化",
+            "description": "敌人攻击力 +100%，血量 -30%",
+            "category": "enemy",
+            "rarity": "rare",
+            "icon": "😡",
+            "effects": [
+                {
+                    "type": "damage",
+                    "target": "enemy",
+                    "value": 2.0
+                },
+                {
+                    "type": "health",
+                    "target": "enemy",
+                    "value": 0.7
+                }
+            ]
+        },
+        {
+            "id": "regenerating",
+            "name": "再生者",
+            "description": "敌人每回合恢复 5% 生命值",
+            "category": "enemy",
+            "rarity": "uncommon",
+            "icon": "💚",
+            "effects": [
+                {
+                    "type": "regen",
+                    "target": "enemy",
+                    "value": 0.05
+                }
+            ]
+        },
+        {
+            "id": "glass_cannon",
+            "name": "玻璃大炮",
+            "description": "伤害输出 +50%，承受伤害 +50%",
+            "category": "player",
+            "rarity": "uncommon",
+            "icon": "💥",
+            "effects": [
+                {
+                    "type": "damage_dealt",
+                    "target": "player",
+                    "value": 1.5
+                },
+                {
+                    "type": "damage_taken",
+                    "target": "player",
+                    "value": 1.5
+                }
+            ]
+        },
+        {
+            "id": "no_healing",
+            "name": "禁止回复",
+            "description": "无法使用任何治疗",
+            "category": "player",
+            "rarity": "rare",
+            "icon": "🚫",
+            "effects": [
+                {
+                    "type": "healing",
+                    "target": "player",
+                    "value": 0
+                }
+            ]
+        },
+        {
+            "id": "fragile",
+            "name": "脆弱",
+            "description": "最大生命值降低 30%",
+            "category": "player",
+            "rarity": "common",
+            "icon": "💔",
+            "effects": [
+                {
+                    "type": "max_health",
+                    "target": "player",
+                    "value": 0.7
+                }
+            ]
+        },
+        {
+            "id": "double_or_nothing",
+            "name": "孤注一掷",
+            "description": "奖励翻倍，失败失去所有收益",
+            "category": "economy",
+            "rarity": "legendary",
+            "icon": "🎰",
+            "effects": [
+                {
+                    "type": "reward",
+                    "target": "all",
+                    "value": 2.0
+                },
+                {
+                    "type": "fail_penalty",
+                    "target": "all",
+                    "value": 1.0
+                }
+            ]
+        },
+        {
+            "id": "poverty_mode",
+            "name": "贫穷模式",
+            "description": "禁用商店，奖励 +30%",
+            "category": "economy",
+            "rarity": "uncommon",
+            "icon": "💸",
+            "effects": [
+                {
+                    "type": "shop_disabled",
+                    "target": "all",
+                    "value": 1
+                },
+                {
+                    "type": "reward",
+                    "target": "all",
+                    "value": 1.3
+                }
+            ]
+        },
+        {
+            "id": "speed_run",
+            "name": "极速模式",
+            "description": "时间限制减半，完成奖励 +50%",
+            "category": "time",
+            "rarity": "rare",
+            "icon": "⏱️",
+            "effects": [
+                {
+                    "type": "time_limit",
+                    "target": "all",
+                    "value": 0.5
+                },
+                {
+                    "type": "reward",
+                    "target": "completion",
+                    "value": 1.5
+                }
+            ]
+        }
+    ],
+    "permanentPerks": [
+        {
+            "id": "base_health_1",
+            "name": "体质强化 I",
+            "description": "基础生命值 +10%",
+            "tier": 1,
+            "cost": 100,
+            "effect": {
+                "type": "health_bonus",
+                "value": 0.1
+            },
+            "icon": "❤️"
+        },
+        {
+            "id": "base_damage_1",
+            "name": "力量强化 I",
+            "description": "基础攻击力 +10%",
+            "tier": 1,
+            "cost": 100,
+            "effect": {
+                "type": "damage_bonus",
+                "value": 0.1
+            },
+            "icon": "⚔️"
+        },
+        {
+            "id": "starting_coins",
+            "name": "初始资金",
+            "description": "每次挑战开始时获得 500 量子币",
+            "tier": 1,
+            "cost": 150,
+            "effect": {
+                "type": "starting_coins",
+                "value": 500
+            },
+            "icon": "💰"
+        },
+        {
+            "id": "cooking_speed",
+            "name": "快速烹饪",
+            "description": "烹饪时间减少 15%",
+            "tier": 1,
+            "cost": 120,
+            "effect": {
+                "type": "cooking_speed",
+                "value": 0.15
+            },
+            "icon": "🍳"
+        },
+        {
+            "id": "base_health_2",
+            "name": "体质强化 II",
+            "description": "基础生命值 +20%",
+            "tier": 2,
+            "cost": 300,
+            "effect": {
+                "type": "health_bonus",
+                "value": 0.2
+            },
+            "prerequisites": [
+                "base_health_1"
+            ],
+            "icon": "💖"
+        },
+        {
+            "id": "extra_life",
+            "name": "额外生命",
+            "description": "深渊模式初始生命 +1",
+            "tier": 2,
+            "cost": 500,
+            "effect": {
+                "type": "extra_lives",
+                "value": 1
+            },
+            "icon": "🌟"
+        },
+        {
+            "id": "modifier_resist",
+            "name": "抗性增强",
+            "description": "负面修饰符效果减少 20%",
+            "tier": 2,
+            "cost": 400,
+            "effect": {
+                "type": "modifier_resistance",
+                "value": 0.2
+            },
+            "icon": "🛡️"
+        },
+        {
+            "id": "delivery_speed",
+            "name": "闪电配送",
+            "description": "配送速度提升 20%",
+            "tier": 2,
+            "cost": 350,
+            "effect": {
+                "type": "delivery_speed",
+                "value": 0.2
+            },
+            "prerequisites": [
+                "cooking_speed"
+            ],
+            "icon": "🚀"
+        },
+        {
+            "id": "double_shard_chance",
+            "name": "碎片猎手",
+            "description": "神经碎片掉落概率翻倍",
+            "tier": 3,
+            "cost": 1000,
+            "effect": {
+                "type": "shard_drop_multiplier",
+                "value": 2
+            },
+            "prerequisites": [
+                "extra_life",
+                "modifier_resist"
+            ],
+            "icon": "💎"
+        },
+        {
+            "id": "boss_slayer",
+            "name": "Boss 杀手",
+            "description": "对 Boss 造成的伤害 +50%",
+            "tier": 3,
+            "cost": 800,
+            "effect": {
+                "type": "boss_damage",
+                "value": 0.5
+            },
+            "prerequisites": [
+                "base_damage_1"
+            ],
+            "icon": "👑"
+        },
+        {
+            "id": "quality_master",
+            "name": "品质大师",
+            "description": "烹饪产出 S 级品质概率 +10%",
+            "tier": 3,
+            "cost": 900,
+            "effect": {
+                "type": "s_quality_chance",
+                "value": 0.1
+            },
+            "prerequisites": [
+                "cooking_speed"
+            ],
+            "icon": "🏆"
+        }
+    ],
+    "bonusObjectives": [
+        {
+            "id": "speed_run",
+            "name": "极速完成",
+            "description": "在时间限制 70% 内完成",
+            "type": "speed",
+            "bonusMultiplier": 1.3,
+            "icon": "⚡"
+        },
+        {
+            "id": "flawless",
+            "name": "完美无伤",
+            "description": "不受到任何伤害",
+            "type": "no_damage",
+            "bonusMultiplier": 1.5,
+            "icon": "💫"
+        },
+        {
+            "id": "s_quality",
+            "name": "极致品质",
+            "description": "使用 S 级品质料理完成配送",
+            "type": "s_quality_dish",
+            "bonusMultiplier": 1.4,
+            "icon": "⭐"
+        },
+        {
+            "id": "no_items",
+            "name": "赤手空拳",
+            "description": "不使用任何消耗品",
+            "type": "no_items",
+            "bonusMultiplier": 1.2,
+            "icon": "✊"
+        },
+        {
+            "id": "all_optional",
+            "name": "全收集",
+            "description": "收集所有可选目标",
+            "type": "all_collectibles",
+            "bonusMultiplier": 1.25,
+            "icon": "📦"
+        }
+    ],
+    "abyssFloorTypes": [
+        {
+            "id": "combat",
+            "name": "战斗层",
+            "description": "击败所有敌人前进",
+            "frequency": 0.5,
+            "icon": "⚔️"
+        },
+        {
+            "id": "delivery",
+            "name": "配送层",
+            "description": "在时限内完成配送任务",
+            "frequency": 0.25,
+            "icon": "📦"
+        },
+        {
+            "id": "cooking",
+            "name": "烹饪层",
+            "description": "制作指定品质的料理",
+            "frequency": 0.15,
+            "icon": "🍳"
+        },
+        {
+            "id": "boss",
+            "name": "Boss 层",
+            "description": "击败强大的 Boss",
+            "frequency": 0.1,
+            "icon": "👹"
+        }
+    ],
+    "leaderboardCategories": [
+        {
+            "id": "daily_fastest",
+            "name": "今日最速",
+            "description": "完成每日挑战的最快时间",
+            "sortOrder": "asc",
+            "icon": "⏱️"
+        },
+        {
+            "id": "daily_highest_score",
+            "name": "今日最高分",
+            "description": "每日挑战的最高总分",
+            "sortOrder": "desc",
+            "icon": "🏆"
+        },
+        {
+            "id": "abyss_highest_floor",
+            "name": "深渊最高层",
+            "description": "无限深渊到达的最高层数",
+            "sortOrder": "desc",
+            "icon": "🔥"
+        },
+        {
+            "id": "abyss_total_clears",
+            "name": "深渊通关数",
+            "description": "成功通关深渊的总次数",
+            "sortOrder": "desc",
+            "icon": "⭐"
+        }
+    ]
+}

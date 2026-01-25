@@ -1,0 +1,498 @@
+{
+    "alignmentPaths": {
+        "exclusive": {
+            "name": "独占同盟",
+            "description": "选择一个势力作为主要盟友，获得 50% 声望加成，但其他势力声望获取减半",
+            "bonusMultiplier": 1.5,
+            "penaltyMultiplier": 0.5,
+            "icon": "🤝"
+        },
+        "neutral": {
+            "name": "中立路线",
+            "description": "与所有势力保持平衡关系，声望获取略有降低，但可以解锁全部内容",
+            "bonusMultiplier": 0.7,
+            "penaltyMultiplier": 1.0,
+            "icon": "⚖️"
+        }
+    },
+    "reputationTiers": [
+        {
+            "tier": 1,
+            "name": "陌生人",
+            "minRep": 0,
+            "icon": "🔲",
+            "color": "#9CA3AF"
+        },
+        {
+            "tier": 2,
+            "name": "熟人",
+            "minRep": 1000,
+            "icon": "🔷",
+            "color": "#3B82F6"
+        },
+        {
+            "tier": 3,
+            "name": "伙伴",
+            "minRep": 3000,
+            "icon": "💠",
+            "color": "#8B5CF6"
+        },
+        {
+            "tier": 4,
+            "name": "盟友",
+            "minRep": 6000,
+            "icon": "🔶",
+            "color": "#F59E0B"
+        },
+        {
+            "tier": 5,
+            "name": "核心成员",
+            "minRep": 10000,
+            "icon": "⭐",
+            "color": "#EF4444"
+        }
+    ],
+    "factions": [
+        {
+            "id": "quantum-corp",
+            "name": "量子集团",
+            "shortName": "量子",
+            "description": "掌控城市核心科技的超级企业",
+            "philosophy": "科技至上，效率优先",
+            "headquarters": "量子塔 - 浮空平台",
+            "icon": "⚛️",
+            "color": "from-cyan-400 to-blue-500",
+            "bgColor": "bg-cyan-600/20",
+            "borderColor": "border-cyan-500/50",
+            "rivals": [
+                "shadow-syndicate",
+                "neo-rebels"
+            ],
+            "allies": [
+                "data-merchants"
+            ],
+            "specializations": [
+                "科技装备",
+                "量子料理",
+                "高效配送"
+            ],
+            "tierBenefits": {
+                "1": {
+                    "name": "入门学徒",
+                    "benefits": [
+                        "基础技术支持"
+                    ]
+                },
+                "2": {
+                    "name": "技术顾问",
+                    "benefits": [
+                        "科技装备85折",
+                        "解锁量子实验室"
+                    ]
+                },
+                "3": {
+                    "name": "研究员",
+                    "benefits": [
+                        "解锁量子料理配方",
+                        "配送速度+15%"
+                    ]
+                },
+                "4": {
+                    "name": "高级研究员",
+                    "benefits": [
+                        "量子义体解锁",
+                        "独家任务线"
+                    ]
+                },
+                "5": {
+                    "name": "核心开发者",
+                    "benefits": [
+                        "全装备7折",
+                        "量子传送解锁",
+                        "结局路线"
+                    ]
+                }
+            },
+            "shopInventory": [
+                {
+                    "itemId": "quantum_flour",
+                    "unlockTier": 2,
+                    "discount": 0.15
+                },
+                {
+                    "itemId": "quantum_particles",
+                    "unlockTier": 3,
+                    "discount": 0.20
+                },
+                {
+                    "itemId": "neural_extract",
+                    "unlockTier": 4,
+                    "discount": 0.25
+                }
+            ],
+            "mainlineQuests": [
+                {
+                    "id": "qc_main_01",
+                    "name": "量子入门协议",
+                    "description": "向量子集团证明你的价值，完成初次合作",
+                    "type": "mainline",
+                    "requiredTier": 1,
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "deliver",
+                            "target": "quantum_noodles",
+                            "required": 1,
+                            "description": "配送一份量子拉面"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 500,
+                        "quantumCoins": 1000,
+                        "exp": 200
+                    },
+                    "dialogue": {
+                        "intro": "我们需要一个可靠的配送员。完成这次任务，你就能进入我们的合作名单。",
+                        "complete": "不错的开始。量子集团欢迎有能力的人。"
+                    }
+                },
+                {
+                    "id": "qc_main_02",
+                    "name": "数据传输任务",
+                    "description": "暗影财团试图窃取我们的研究数据，你需要安全护送数据芯片",
+                    "type": "mainline",
+                    "requiredTier": 2,
+                    "prerequisites": [
+                        "qc_main_01"
+                    ],
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "combat",
+                            "target": "shadow_agents",
+                            "required": 3,
+                            "description": "击败暗影特工"
+                        },
+                        {
+                            "id": "obj2",
+                            "type": "deliver",
+                            "target": "data_chip",
+                            "required": 1,
+                            "description": "送达数据芯片"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 800,
+                        "quantumCoins": 2000,
+                        "neuralShards": 1,
+                        "exp": 400
+                    },
+                    "conflictsWith": [
+                        "shadow-syndicate"
+                    ],
+                    "dialogue": {
+                        "intro": "暗影财团的人一直在监视我们。这次任务可能会引发冲突，你准备好了吗？",
+                        "complete": "任务完美完成。你已经证明了自己的忠诚。"
+                    }
+                },
+                {
+                    "id": "qc_main_03",
+                    "name": "量子觉醒",
+                    "description": "协助完成量子意识映射实验的最终测试",
+                    "type": "mainline",
+                    "requiredTier": 4,
+                    "prerequisites": [
+                        "qc_main_02"
+                    ],
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "collect",
+                            "target": "consciousness_fragments",
+                            "required": 5,
+                            "description": "收集意识碎片"
+                        },
+                        {
+                            "id": "obj2",
+                            "type": "cook",
+                            "target": "neural_soup",
+                            "required": 3,
+                            "description": "制作神经链接浓汤 x3"
+                        },
+                        {
+                            "id": "obj3",
+                            "type": "talk",
+                            "target": "dr_chen",
+                            "required": 1,
+                            "description": "与陈博士对话"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 2000,
+                        "quantumCoins": 10000,
+                        "neuralShards": 5,
+                        "exp": 1000,
+                        "unlocks": [
+                            "ending_quantum_ascension"
+                        ]
+                    },
+                    "dialogue": {
+                        "intro": "我们即将完成人类历史上最伟大的突破。你愿意成为这一切的见证者吗？",
+                        "complete": "欢迎来到新世界的黎明。"
+                    }
+                }
+            ],
+            "repeatableQuests": [
+                {
+                    "id": "qc_daily_delivery",
+                    "name": "量子集团日常配送",
+                    "description": "为量子集团的员工配送午餐",
+                    "type": "repeatable",
+                    "requiredTier": 1,
+                    "dailyLimit": 3,
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "deliver",
+                            "target": "any",
+                            "required": 2,
+                            "description": "完成2次配送"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 50,
+                        "quantumCoins": 200,
+                        "exp": 50
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shadow-syndicate",
+            "name": "暗影财团",
+            "shortName": "暗影",
+            "description": "控制地下经济的神秘组织",
+            "philosophy": "信息即权力，阴影中前行",
+            "headquarters": "地下城 - 隐秘据点",
+            "icon": "🕶️",
+            "color": "from-purple-500 to-indigo-600",
+            "bgColor": "bg-purple-600/20",
+            "borderColor": "border-purple-500/50",
+            "rivals": [
+                "quantum-corp",
+                "city-guard"
+            ],
+            "allies": [
+                "neo-rebels"
+            ],
+            "specializations": [
+                "黑市交易",
+                "潜行配送",
+                "信息贩卖"
+            ],
+            "tierBenefits": {
+                "1": {
+                    "name": "线人",
+                    "benefits": [
+                        "黑市基础访问权"
+                    ]
+                },
+                "2": {
+                    "name": "执行者",
+                    "benefits": [
+                        "黑市特供原料",
+                        "隐蔽路线解锁"
+                    ]
+                },
+                "3": {
+                    "name": "协调员",
+                    "benefits": [
+                        "暗影牛排配方",
+                        "信息网络访问"
+                    ]
+                },
+                "4": {
+                    "name": "影子",
+                    "benefits": [
+                        "幽灵模块义体",
+                        "独家任务线"
+                    ]
+                },
+                "5": {
+                    "name": "理事",
+                    "benefits": [
+                        "最高黑市折扣",
+                        "影子传送解锁",
+                        "结局路线"
+                    ]
+                }
+            },
+            "shopInventory": [
+                {
+                    "itemId": "black_market_beef",
+                    "unlockTier": 2,
+                    "discount": 0.10
+                },
+                {
+                    "itemId": "shadow_sauce",
+                    "unlockTier": 3,
+                    "discount": 0.15
+                }
+            ],
+            "mainlineQuests": [
+                {
+                    "id": "ss_main_01",
+                    "name": "第一次接触",
+                    "description": "暗影财团需要测试你的可信度",
+                    "type": "mainline",
+                    "requiredTier": 1,
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "deliver",
+                            "target": "secret_package",
+                            "required": 1,
+                            "description": "配送神秘包裹（不要打开）"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 500,
+                        "quantumCoins": 800,
+                        "exp": 200
+                    },
+                    "dialogue": {
+                        "intro": "我们有一个小任务。不需要知道内容，只需要送到指定地点。",
+                        "complete": "干得不错。你没有让好奇心害了自己。"
+                    }
+                },
+                {
+                    "id": "ss_main_02",
+                    "name": "企业渗透",
+                    "description": "帮助暗影财团从量子集团获取机密数据",
+                    "type": "mainline",
+                    "requiredTier": 2,
+                    "prerequisites": [
+                        "ss_main_01"
+                    ],
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "explore",
+                            "target": "quantum_lab",
+                            "required": 1,
+                            "description": "潜入量子实验室"
+                        },
+                        {
+                            "id": "obj2",
+                            "type": "collect",
+                            "target": "stolen_data",
+                            "required": 1,
+                            "description": "窃取研究数据"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 1000,
+                        "quantumCoins": 3000,
+                        "neuralShards": 2,
+                        "exp": 500
+                    },
+                    "conflictsWith": [
+                        "quantum-corp"
+                    ],
+                    "dialogue": {
+                        "intro": "量子集团有些东西我们需要。这会让你成为他们的敌人，但财团会照顾好自己人。",
+                        "complete": "出色的工作。你已经证明了自己的价值。"
+                    }
+                },
+                {
+                    "id": "ss_main_03",
+                    "name": "影子帝国",
+                    "description": "协助暗影财团掌控夜城的地下网络",
+                    "type": "mainline",
+                    "requiredTier": 4,
+                    "prerequisites": [
+                        "ss_main_02"
+                    ],
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "combat",
+                            "target": "rival_gangs",
+                            "required": 5,
+                            "description": "消灭竞争帮派"
+                        },
+                        {
+                            "id": "obj2",
+                            "type": "deliver",
+                            "target": "control_devices",
+                            "required": 3,
+                            "description": "安装控制装置"
+                        },
+                        {
+                            "id": "obj3",
+                            "type": "talk",
+                            "target": "shadow_leader",
+                            "required": 1,
+                            "description": "觐见财团领袖"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 2500,
+                        "quantumCoins": 15000,
+                        "neuralShards": 8,
+                        "exp": 1200,
+                        "unlocks": [
+                            "ending_shadow_emperor"
+                        ]
+                    },
+                    "dialogue": {
+                        "intro": "是时候让夜城知道谁才是真正的主宰了。",
+                        "complete": "从今天起，你不再是执行者，而是帝国的建造者。"
+                    }
+                }
+            ],
+            "repeatableQuests": [
+                {
+                    "id": "ss_daily_smuggle",
+                    "name": "黑市走私",
+                    "description": "帮助财团运送\"特殊货物\"",
+                    "type": "repeatable",
+                    "requiredTier": 1,
+                    "dailyLimit": 2,
+                    "objectives": [
+                        {
+                            "id": "obj1",
+                            "type": "deliver",
+                            "target": "contraband",
+                            "required": 1,
+                            "description": "完成走私配送"
+                        }
+                    ],
+                    "rewards": {
+                        "reputation": 80,
+                        "quantumCoins": 400,
+                        "exp": 60
+                    },
+                    "specialCondition": "night_only"
+                }
+            ]
+        }
+    ],
+    "conflictEvents": [
+        {
+            "id": "faction_war_01",
+            "name": "数据战争",
+            "description": "量子集团与暗影财团因数据窃取事件爆发冲突",
+            "factionA": "quantum-corp",
+            "factionB": "shadow-syndicate",
+            "triggerQuests": [
+                "qc_main_02",
+                "ss_main_02"
+            ],
+            "consequences": {
+                "victor": "获得额外 500 声望",
+                "loser": "声望降低 300"
+            }
+        }
+    ]
+}

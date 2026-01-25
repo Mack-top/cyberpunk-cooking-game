@@ -3,11 +3,44 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared",
+    "apps/desktop"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
+    "dev:web": "cd client && npm run dev",
+    "dev:api": "cd server && npm run dev",
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "build:web": "cd client && npm run build",
+    "build:api": "cd server && npm run build",
+    "build:shared": "cd shared && npm run build",
+    "build": "npm run build:shared && npm run build:web",
+    "preview": "cd client && npm run preview",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "type-check": "tsc --noEmit",
+    "test": "cd apps/web && npm run test",
+    "test:watch": "cd apps/web && npm run test:watch",
+    "test:coverage": "cd apps/web && npm run test:coverage",
+    "clean": "rimraf dist node_modules/.cache client/dist shared/dist",
+    "docker:build": "docker build -t cyberpunk-cooking-game .",
+    "docker:run": "docker run -p 80:80 cyberpunk-cooking-game",
+    "docker:compose": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down",
+    "deploy:staging": "npm run build && echo 'Deploying to staging...'",
+    "deploy:production": "npm run build && echo 'Deploying to production...'",
+    "analytics:report": "node scripts/analytics-report.js",
+    "fix:garbled": "node scripts/fix-garbled.cjs",
+    "performance:test": "npm run test -- --testPathPattern=performance",
+    "mobile:test": "npm run test -- --testPathPattern=mobile",
+    "dev:desktop": "npm run build:web && node scripts/launch-desktop.cjs",
+    "package:desktop": "npm run build:web && cd apps/desktop && npm run build",
+    "package:android": "npm run build:web && npm run cap:sync && npm run cap:open:android",
+    "package:ios": "npm run build:web && npm run cap:sync && npm run cap:open:ios",
+    "cap:sync": "cd client && npx cap sync",
+    "cap:open:android": "cd client && npx cap open android",
+    "cap:open:ios": "cd client && npx cap open ios"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -67,6 +100,11 @@
     "postcss": "^8.5",
     "tailwindcss": "^3.4.17",
     "typescript": "^5",
-    "vite": "^5.1.4"
+    "vite": "^5.1.4",
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.8",
+    "ts-jest": "^29.1.1"
   }
 }

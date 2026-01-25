@@ -1,0 +1,240 @@
+{
+    "orderTypes": [
+        {
+            "id": "standard",
+            "name": "标准订单",
+            "icon": "📦",
+            "timeMultiplier": 1.0,
+            "rewardMultiplier": 1.0
+        },
+        {
+            "id": "express",
+            "name": "加急订单",
+            "icon": "⚡",
+            "timeMultiplier": 0.7,
+            "rewardMultiplier": 1.5
+        },
+        {
+            "id": "vip",
+            "name": "VIP 订单",
+            "icon": "👑",
+            "timeMultiplier": 1.2,
+            "rewardMultiplier": 2.0
+        },
+        {
+            "id": "faction",
+            "name": "势力订单",
+            "icon": "🏴",
+            "timeMultiplier": 1.0,
+            "rewardMultiplier": 1.3,
+            "requiresFaction": true
+        }
+    ],
+    "deliveryTimeRatings": {
+        "perfect": {
+            "name": "完美送达",
+            "threshold": 0.7,
+            "multiplier": 1.3,
+            "repBonus": 20
+        },
+        "good": {
+            "name": "准时送达",
+            "threshold": 1.0,
+            "multiplier": 1.0,
+            "repBonus": 10
+        },
+        "late": {
+            "name": "延迟送达",
+            "threshold": 1.5,
+            "multiplier": 0.7,
+            "repBonus": 0
+        },
+        "failed": {
+            "name": "配送失败",
+            "threshold": 999,
+            "multiplier": 0,
+            "repBonus": -20
+        }
+    },
+    "orderTemplates": [
+        {
+            "id": "order_mapo_basic",
+            "name": "四川老饕的午餐",
+            "description": "一位来自旧时代的老人想念家乡的味道",
+            "customerName": "张老先生",
+            "customerIcon": "👴",
+            "requiredRecipe": "mapo_tofu",
+            "minQuality": "C",
+            "orderType": "standard",
+            "baseReward": 200,
+            "baseTime": 300,
+            "distance": 2,
+            "sector": "sector-alpha",
+            "requiredLevel": 1,
+            "dialogue": {
+                "accept": "谢谢你愿意帮忙，年轻人。我已经很久没吃到正宗的麻婆豆腐了...",
+                "complete_good": "太棒了！这味道让我想起了成都的夏天。",
+                "complete_bad": "这个...和我记忆中的有些不同，不过还是谢谢你。"
+            }
+        },
+        {
+            "id": "order_quantum_corp",
+            "name": "量子集团董事会午宴",
+            "description": "量子集团的高管们需要一份能展示科技与美食结合的料理",
+            "customerName": "量子集团秘书",
+            "customerIcon": "👔",
+            "requiredRecipe": "quantum_noodles",
+            "minQuality": "A",
+            "orderType": "vip",
+            "baseReward": 800,
+            "baseTime": 600,
+            "distance": 5,
+            "sector": "sector-gamma",
+            "requiredLevel": 10,
+            "requiredFaction": "quantum-corp",
+            "requiredFactionTier": 2,
+            "dialogue": {
+                "accept": "量子集团对品质有着极高的要求。希望您不要让我们失望。",
+                "complete_good": "精彩绝伦！董事们对这道料理赞不绝口。您的声望在集团内大增。",
+                "complete_bad": "这...不够完美。董事会的标准您应该清楚。"
+            }
+        },
+        {
+            "id": "order_shadow_secret",
+            "name": "午夜秘密交易",
+            "description": "暗影财团的一位重要人物需要一份特别的料理",
+            "customerName": "神秘联络人",
+            "customerIcon": "🕶️",
+            "requiredRecipe": "shadow_steak",
+            "minQuality": "B",
+            "orderType": "faction",
+            "baseReward": 500,
+            "baseTime": 400,
+            "distance": 4,
+            "sector": "sector-beta",
+            "requiredLevel": 8,
+            "requiredFaction": "shadow-syndicate",
+            "requiredFactionTier": 2,
+            "specialCondition": "night_only",
+            "dialogue": {
+                "accept": "不要问太多问题。送到地点，拿到报酬，然后忘记这一切。",
+                "complete_good": "干得漂亮。财团会记住你的名字。",
+                "complete_bad": "...我会假装没收到这个。下次别让我失望。"
+            }
+        },
+        {
+            "id": "order_cyber_sushi_party",
+            "name": "霓虹区派对供应",
+            "description": "霓虹区的一家夜店需要大量的赛博寿司供应今晚的派对",
+            "customerName": "DJ零号",
+            "customerIcon": "🎧",
+            "requiredRecipe": "cyber_sushi",
+            "minQuality": "B",
+            "orderType": "express",
+            "baseReward": 400,
+            "baseTime": 240,
+            "distance": 3,
+            "sector": "sector-alpha",
+            "requiredLevel": 5,
+            "quantity": 3,
+            "dialogue": {
+                "accept": "派对马上开始了！快点送来，全场都在等着！",
+                "complete_good": "完美时机！今晚的派对会因为这些寿司而更加精彩！",
+                "complete_bad": "来晚了...不过还好还有些客人在。"
+            }
+        },
+        {
+            "id": "order_neural_scientist",
+            "name": "量子实验室紧急需求",
+            "description": "一位疲惫的科学家需要神经链接浓汤来维持高强度的研究工作",
+            "customerName": "Dr. 陈量子",
+            "customerIcon": "🔬",
+            "requiredRecipe": "neural_soup",
+            "minQuality": "A",
+            "orderType": "vip",
+            "baseReward": 600,
+            "baseTime": 500,
+            "distance": 6,
+            "sector": "sector-gamma",
+            "requiredLevel": 12,
+            "requiredFaction": "quantum-corp",
+            "requiredFactionTier": 3,
+            "dialogue": {
+                "accept": "我的实验正处于关键阶段，这碗汤能帮我维持清醒72小时。拜托了。",
+                "complete_good": "太完美了！我能感觉到神经元在跳舞。突破在即！",
+                "complete_bad": "效果不太理想...但勉强够用了。"
+            }
+        }
+    ],
+    "randomOrderModifiers": {
+        "weather": [
+            {
+                "id": "acid_rain",
+                "name": "酸雨",
+                "description": "酸雨降低配送速度",
+                "timeMultiplier": 1.3,
+                "rewardBonus": 50
+            },
+            {
+                "id": "emp_storm",
+                "name": "电磁风暴",
+                "description": "导航系统受干扰",
+                "timeMultiplier": 1.2,
+                "rewardBonus": 30
+            },
+            {
+                "id": "clear",
+                "name": "晴朗",
+                "description": "完美的配送天气",
+                "timeMultiplier": 1.0,
+                "rewardBonus": 0
+            }
+        ],
+        "traffic": [
+            {
+                "id": "gridlock",
+                "name": "交通瘫痪",
+                "description": "主干道完全堵塞",
+                "timeMultiplier": 1.5,
+                "rewardBonus": 80
+            },
+            {
+                "id": "moderate",
+                "name": "中等拥堵",
+                "description": "常规交通状况",
+                "timeMultiplier": 1.1,
+                "rewardBonus": 10
+            },
+            {
+                "id": "clear",
+                "name": "畅通无阻",
+                "description": "道路状况极佳",
+                "timeMultiplier": 0.9,
+                "rewardBonus": 0
+            }
+        ],
+        "events": [
+            {
+                "id": "gang_territory",
+                "name": "帮派区域",
+                "description": "需要应对帮派骚扰",
+                "combatChance": 0.5,
+                "rewardBonus": 100
+            },
+            {
+                "id": "corp_checkpoint",
+                "name": "企业检查站",
+                "description": "可能被拦截检查",
+                "delayChance": 0.3,
+                "rewardBonus": 40
+            },
+            {
+                "id": "none",
+                "name": "平静",
+                "description": "没有特殊事件",
+                "combatChance": 0,
+                "rewardBonus": 0
+            }
+        ]
+    }
+}

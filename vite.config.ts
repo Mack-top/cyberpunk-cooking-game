@@ -6,9 +6,9 @@ import path from 'node:path'
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 3001, // 开发者平台前端首选端口3001
+    port: 13005, // Frontend on 13005 to clearly separate from backends (13001, 13002)
     host: '0.0.0.0',
-    strictPort: false // 如果3001被占用，会自动尝试3002, 3003, 3004等
+    strictPort: true
   },
   resolve: {
     alias: {

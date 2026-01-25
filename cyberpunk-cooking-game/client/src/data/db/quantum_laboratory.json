@@ -1,0 +1,228 @@
+{
+    "resourceNames": {
+        "quantum_particles": "量子粒子",
+        "consciousness_fragments": "意识碎片",
+        "research_points": "研究点数",
+        "credits": "信用点",
+        "temporal_crystals": "时间晶体",
+        "exotic_matter": "奇异物质",
+        "dark_matter": "暗物质"
+    },
+    "playerData": {
+        "name": "量子研究员",
+        "level": 52,
+        "credits": 15750000,
+        "quantum_resonance": 94.2,
+        "research_points": 8750,
+        "lab_clearance": "Omega",
+        "experiments_completed": 127,
+        "breakthroughs": 23,
+        "quantum_particles": 15420,
+        "dark_matter": 892,
+        "exotic_matter": 156,
+        "temporal_crystals": 47,
+        "consciousness_fragments": 12
+    },
+    "quantumResearch": [
+        {
+            "id": "quantum_consciousness_mapping",
+            "name": "量子意识映射",
+            "category": "意识研究",
+            "difficulty": "极难",
+            "rarity": "神话",
+            "phase": "理论验证",
+            "progress": 23.7,
+            "estimated_time": "847小时",
+            "required_resources": {
+                "quantum_particles": 5000,
+                "consciousness_fragments": 8,
+                "research_points": 2500,
+                "credits": 25000000
+            },
+            "effects": [
+                "解锁意识传输技术",
+                "量子思维加成 +500%",
+                "多维度感知能力",
+                "时空意识扩展",
+                "量子纠缠通信"
+            ],
+            "description": "通过量子力学原理映射和分析人类意识结构，为意识数字化奠定基础",
+            "risks": [
+                "意识分裂风险 15.7%",
+                "量子纠缠失控 8.3%",
+                "时空扭曲 4.2%",
+                "维度泄漏 2.1%"
+            ],
+            "breakthrough_potential": 94.5,
+            "ethical_concerns": "极高",
+            "government_oversight": "最高机密",
+            "estimated_impact": "改变人类文明",
+            "prerequisites": [
+                "神经量子接口",
+                "意识解析算法",
+                "量子稳定器"
+            ],
+            "collaborators": [
+                "Arasaka量子部门",
+                "夜城大学",
+                "地下实验室X-7"
+            ],
+            "funding_source": "企业联合资助",
+            "patent_status": "申请中",
+            "publication_embargo": "50年"
+        },
+        {
+            "id": "temporal_manipulation_engine",
+            "name": "时间操控引擎",
+            "category": "时空研究",
+            "difficulty": "传说",
+            "rarity": "传说",
+            "phase": "原型测试",
+            "progress": 67.2,
+            "estimated_time": "423小时",
+            "required_resources": {
+                "temporal_crystals": 25,
+                "exotic_matter": 80,
+                "quantum_particles": 8000,
+                "research_points": 3500,
+                "credits": 45000000
+            },
+            "effects": [
+                "局部时间减速 95%",
+                "时间回溯 30分钟",
+                "未来预知 5分钟",
+                "时间锚定技术",
+                "因果链操控"
+            ],
+            "description": "开发能够在局部区域操控时间流速的革命性技术",
+            "risks": [
+                "时间悖论 12.4%",
+                "因果链断裂 7.8%",
+                "时空撕裂 3.6%",
+                "维度坍塌 1.2%"
+            ],
+            "breakthrough_potential": 89.7,
+            "ethical_concerns": "极高",
+            "government_oversight": "绝密",
+            "estimated_impact": "重新定义物理法则",
+            "prerequisites": [
+                "量子时钟",
+                "时空稳定器",
+                "因果分析"
+            ],
+            "collaborators": [
+                "Zetatech 时间研究部",
+                "军方研究所",
+                "异次元研究中心"
+            ],
+            "funding_source": "军方机密预算",
+            "patent_status": "军方保密",
+            "publication_embargo": "永久"
+        }
+    ],
+    "labEquipment": [
+        {
+            "id": "quantum_resonance_chamber",
+            "name": "量子共振舱",
+            "type": "核心设备",
+            "status": "运行中",
+            "efficiency": 94.7,
+            "power_consumption": 2500,
+            "maintenance_due": "72小时",
+            "capabilities": [
+                "量子态稳定",
+                "粒子纠缠生成",
+                "波函数坍缩控制",
+                "量子隧穿效应",
+                "超导磁场生成"
+            ],
+            "specifications": {
+                "temperature": "-273.14°C",
+                "pressure": "10^-12 Torr",
+                "magnetic_field": "15 Tesla",
+                "quantum_coherence": "99.97%",
+                "isolation_factor": "10^-18"
+            },
+            "upgrade_options": [
+                "量子纠缠增强",
+                "多维度稳定器",
+                "时空锚定系统"
+            ],
+            "cost": 50000000,
+            "installation_time": "6个月",
+            "operator_required": "量子物理学博士",
+            "safety_rating": "AAA",
+            "manufacturer": "Zetatech量子系统"
+        },
+        {
+            "id": "particle_accelerator_mk9",
+            "name": "粒子加速器 Mk-IX",
+            "type": "分析设备",
+            "status": "待机",
+            "efficiency": 87.2,
+            "power_consumption": 1800,
+            "maintenance_due": "156小时",
+            "capabilities": [
+                "亚原子粒子生成",
+                "高能碰撞实验",
+                "新粒子发现",
+                "反物质生成",
+                "暗物质探测"
+            ],
+            "specifications": {
+                "acceleration_energy": "14 TeV",
+                "beam_intensity": "10^15 粒子/s",
+                "collision_rate": "40 MHz",
+                "detector_precision": "10^-18 m",
+                "data_processing": "1 PB/s"
+            },
+            "upgrade_options": [
+                "超光速加速模式",
+                "维度粒子探测",
+                "时间粒子生成"
+            ],
+            "cost": 75000000,
+            "installation_time": "8个月",
+            "operator_required": "高能物理专家",
+            "safety_rating": "S",
+            "manufacturer": "CERN-Arasaka联合"
+        }
+    ],
+    "researchMaterials": [
+        {
+            "id": "quantum_particles",
+            "name": "量子粒子",
+            "category": "基础材料",
+            "quantity": 15420,
+            "max_storage": 50000,
+            "unit": "时标",
+            "rarity": "稀有",
+            "acquisition_methods": [
+                "粒子加速器生产",
+                "量子真空提取",
+                "维度裂缝收集",
+                "黑市采购"
+            ],
+            "properties": {
+                "stability": "中等",
+                "half_life": "72小时",
+                "energy_density": "极高",
+                "interaction_probability": "0.001%"
+            },
+            "storage_requirements": [
+                "超低温环境",
+                "磁场隔离",
+                "量子稳定",
+                "辐射屏蔽"
+            ],
+            "market_price": 1500,
+            "production_cost": 800,
+            "research_applications": [
+                "量子计算",
+                "传送技术",
+                "能量武器",
+                "医疗设备"
+            ]
+        }
+    ]
+}

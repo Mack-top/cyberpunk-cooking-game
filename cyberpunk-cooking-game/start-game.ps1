@@ -38,7 +38,8 @@ if ($processFrontend) {
     Write-ColorOutput Red "端口 $FRONTEND_PORT 被进程 $processName (PID: $processFrontend) 占用，正在终止..."
     Stop-Process -Id $processFrontend -Force
     Write-ColorOutput Green "已终止占用端口 $FRONTEND_PORT 的进程"
-} else {
+}
+else {
     Write-ColorOutput Green "端口 $FRONTEND_PORT 未被占用"
 }
 
@@ -51,13 +52,14 @@ if ($processBackend) {
     Write-ColorOutput Red "端口 $BACKEND_PORT 被进程 $processName (PID: $processBackend) 占用，正在终止..."
     Stop-Process -Id $processBackend -Force
     Write-ColorOutput Green "已终止占用端口 $BACKEND_PORT 的进程"
-} else {
+}
+else {
     Write-ColorOutput Green "端口 $BACKEND_PORT 未被占用"
 }
 
 # 确保前端配置使用正确的端口
 Write-ColorOutput Yellow "正在更新前端配置..."
-$viteConfigPath = ".\vite.config.ts"
+$viteConfigPath = ".\client\vite.config.ts"
 $viteConfig = Get-Content $viteConfigPath -Raw
 
 if ($viteConfig -match "port:\s*(\d+)") {
@@ -67,14 +69,15 @@ if ($viteConfig -match "port:\s*(\d+)") {
         $viteConfig = $viteConfig -replace "port:\s*$currentPort", "port: $FRONTEND_PORT"
         $viteConfig | Set-Content $viteConfigPath
         Write-ColorOutput Green "前端端口已更新为 $FRONTEND_PORT"
-    } else {
+    }
+    else {
         Write-ColorOutput Green "前端端口已正确配置为 $FRONTEND_PORT"
     }
 }
 
 # 确保后端配置使用正确的端口
 Write-ColorOutput Yellow "正在更新后端配置..."
-$serverConfigPath = ".\server\game-server.js"
+$serverConfigPath = ".\server\src\index.js"
 $serverConfig = Get-Content $serverConfigPath -Raw
 
 if ($serverConfig -match "const PORT = .*?(\d+)") {
@@ -84,7 +87,8 @@ if ($serverConfig -match "const PORT = .*?(\d+)") {
         $serverConfig = $serverConfig -replace "const PORT = .*?$currentPort", "const PORT = $BACKEND_PORT"
         $serverConfig | Set-Content $serverConfigPath
         Write-ColorOutput Green "后端端口已更新为 $BACKEND_PORT"
-    } else {
+    }
+    else {
         Write-ColorOutput Green "后端端口已正确配置为 $BACKEND_PORT"
     }
 }
@@ -99,7 +103,7 @@ Start-Sleep -Seconds 5
 
 # 启动前端服务
 Write-ColorOutput Cyan "正在启动前端服务..."
-Start-Process -FilePath "powershell" -ArgumentList "-Command", "npm run dev" -WindowStyle Normal
+Start-Process -FilePath "powershell" -ArgumentList "-Command", "npm run dev:web" -WindowStyle Normal
 
 Write-ColorOutput Green "
 ===============================================

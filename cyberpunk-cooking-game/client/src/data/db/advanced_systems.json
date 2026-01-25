@@ -1,0 +1,364 @@
+{
+    "rechargePackages": [
+        {
+            "id": "basic",
+            "name": "新手礼包",
+            "price": 6,
+            "credits": 1000,
+            "gems": 50,
+            "bonus_items": [
+                {
+                    "id": "health_potion",
+                    "name": "生命药水",
+                    "quantity": 3
+                }
+            ],
+            "vip_days": 3,
+            "vip_level": 1
+        },
+        {
+            "id": "standard",
+            "name": "标准礼包",
+            "price": 30,
+            "credits": 5000,
+            "gems": 300,
+            "bonus_items": [
+                {
+                    "id": "health_potion",
+                    "name": "生命药水",
+                    "quantity": 5
+                },
+                {
+                    "id": "energy_drink",
+                    "name": "能量饮料",
+                    "quantity": 3
+                }
+            ],
+            "vip_days": 7,
+            "vip_level": 1
+        },
+        {
+            "id": "premium",
+            "name": "高级礼包",
+            "price": 68,
+            "credits": 12000,
+            "gems": 800,
+            "bonus_items": [
+                {
+                    "id": "health_potion",
+                    "name": "生命药水",
+                    "quantity": 10
+                },
+                {
+                    "id": "energy_drink",
+                    "name": "能量饮料",
+                    "quantity": 5
+                },
+                {
+                    "id": "rare_ingredient",
+                    "name": "稀有食材",
+                    "quantity": 1
+                }
+            ],
+            "vip_days": 15,
+            "vip_level": 2
+        },
+        {
+            "id": "deluxe",
+            "name": "豪华礼包",
+            "price": 128,
+            "credits": 25000,
+            "gems": 2000,
+            "bonus_items": [
+                {
+                    "id": "health_potion",
+                    "name": "生命药水",
+                    "quantity": 20
+                },
+                {
+                    "id": "energy_drink",
+                    "name": "能量饮料",
+                    "quantity": 10
+                },
+                {
+                    "id": "rare_ingredient",
+                    "name": "稀有食材",
+                    "quantity": 3
+                },
+                {
+                    "id": "recipe_book",
+                    "name": "稀有食谱",
+                    "quantity": 1
+                }
+            ],
+            "vip_days": 30,
+            "vip_level": 3
+        },
+        {
+            "id": "ultimate",
+            "name": "至尊礼包",
+            "price": 328,
+            "credits": 70000,
+            "gems": 6000,
+            "bonus_items": [
+                {
+                    "id": "health_potion",
+                    "name": "生命药水",
+                    "quantity": 50
+                },
+                {
+                    "id": "energy_drink",
+                    "name": "能量饮料",
+                    "quantity": 30
+                },
+                {
+                    "id": "rare_ingredient",
+                    "name": "稀有食材",
+                    "quantity": 10
+                },
+                {
+                    "id": "recipe_book",
+                    "name": "稀有食谱",
+                    "quantity": 3
+                },
+                {
+                    "id": "legendary_spatula",
+                    "name": "传说铲子",
+                    "quantity": 1
+                }
+            ],
+            "vip_days": 90,
+            "vip_level": 4
+        }
+    ],
+    "activeEvents": [
+        {
+            "id": "SUMMER_FESTIVAL",
+            "name": "夏日狂欢",
+            "description": "在炎炎夏日，参加各种清凉活动，获取限定奖励！",
+            "startTime": "2025-08-15T00:00:00Z",
+            "endTime": "2025-08-22T00:00:00Z",
+            "rewards": [
+                "夏日清凉饮料",
+                "沙滩烧烤配方",
+                "霓虹泳装"
+            ]
+        },
+        {
+            "id": "MONDAY_MADNESS",
+            "name": "疯狂星期一",
+            "description": "每周一，所有商店九折优惠！",
+            "startTime": "2025-08-17T00:00:00Z",
+            "endTime": "2025-08-18T00:00:00Z",
+            "rewards": [
+                "折扣",
+                "幸运"
+            ]
+        }
+    ],
+    "character": {
+        "id": "player123",
+        "name": "夜城厨神",
+        "level": 25,
+        "exp": 12500,
+        "next_level_exp": 15000,
+        "credits": 8750,
+        "gems": 350,
+        "vip_status": {
+            "level": 2,
+            "endDate": "2025-09-15T00:00:00Z"
+        },
+        "attributes": {
+            "strength": 15,
+            "agility": 22,
+            "intelligence": 18,
+            "constitution": 20,
+            "available_points": 3
+        },
+        "talents": [
+            {
+                "id": "quick_hands",
+                "name": "快手",
+                "level": 2,
+                "maxLevel": 3,
+                "description": "提高切菜和装盘速度"
+            },
+            {
+                "id": "iron_stomach",
+                "name": "铁胃",
+                "level": 1,
+                "maxLevel": 3,
+                "description": "增加食物恢复效果"
+            },
+            {
+                "id": "haggler",
+                "name": "讨价还价",
+                "level": 3,
+                "maxLevel": 3,
+                "description": "商店购买价格降低"
+            }
+        ]
+    },
+    "skills": [
+        {
+            "id": "cooking",
+            "name": "烹饪",
+            "level": 8,
+            "exp": 750,
+            "next_level_exp": 1000,
+            "icon": "🍳"
+        },
+        {
+            "id": "combat",
+            "name": "战斗",
+            "level": 6,
+            "exp": 450,
+            "next_level_exp": 800,
+            "icon": "⚔️"
+        },
+        {
+            "id": "social",
+            "name": "社交",
+            "level": 4,
+            "exp": 200,
+            "next_level_exp": 500,
+            "icon": "🗣"
+        },
+        {
+            "id": "exploration",
+            "name": "探索",
+            "level": 5,
+            "exp": 350,
+            "next_level_exp": 600,
+            "icon": "🧭"
+        }
+    ],
+    "blackMarket": [
+        {
+            "id": "bm001",
+            "name": "改装义肢",
+            "price": 15000,
+            "description": "增加力量和敏捷",
+            "rarity": "稀有",
+            "stock": 1,
+            "requirements": {
+                "vip": 2
+            }
+        },
+        {
+            "id": "bm002",
+            "name": "黑客芯片",
+            "price": 8000,
+            "description": "提高智力和黑客能力",
+            "rarity": "稀有",
+            "stock": 2,
+            "requirements": {
+                "reputation": "中立"
+            }
+        },
+        {
+            "id": "bm003",
+            "name": "禁忌食谱",
+            "price": 12000,
+            "description": "解锁特殊菜谱",
+            "rarity": "史诗",
+            "stock": 1,
+            "requirements": {
+                "vip": 3
+            }
+        },
+        {
+            "id": "bm004",
+            "name": "地下格斗场通行证",
+            "price": 5000,
+            "description": "参加高奖励战斗",
+            "rarity": "普通",
+            "stock": 5,
+            "requirements": {}
+        }
+    ],
+    "priceHistory": {
+        "rare_ingredient": [
+            {
+                "date": "08-10",
+                "price": 1200
+            },
+            {
+                "date": "08-11",
+                "price": 1250
+            },
+            {
+                "date": "08-12",
+                "price": 1300
+            },
+            {
+                "date": "08-13",
+                "price": 1180
+            },
+            {
+                "date": "08-14",
+                "price": 1220
+            },
+            {
+                "date": "08-15",
+                "price": 1350
+            },
+            {
+                "date": "08-16",
+                "price": 1400
+            },
+            {
+                "date": "08-17",
+                "price": 1450
+            }
+        ]
+    },
+    "chatChannels": [
+        {
+            "id": "general",
+            "name": "综合",
+            "icon": "💬"
+        },
+        {
+            "id": "trade",
+            "name": "交易",
+            "icon": "💰"
+        },
+        {
+            "id": "guild",
+            "name": "帮派",
+            "icon": "👥"
+        },
+        {
+            "id": "world",
+            "name": "世界",
+            "icon": "🌎"
+        }
+    ],
+    "chatMessages": [
+        {
+            "channelId": "general",
+            "senderId": "system",
+            "senderType": "SYSTEM",
+            "senderName": "系统",
+            "message": "欢迎来到夜城聊天室！请遵守聊天规则",
+            "timestamp": "2025-08-17T08:00:00Z"
+        },
+        {
+            "channelId": "general",
+            "senderId": "player123",
+            "senderType": "PLAYER",
+            "senderName": "夜城厨神",
+            "message": "有人知道哪里可以买到稀有食材吗？",
+            "timestamp": "2025-08-17T08:05:00Z"
+        },
+        {
+            "channelId": "general",
+            "senderId": "npc001",
+            "senderType": "NPC",
+            "senderName": "黑市商人",
+            "message": "我这里有你需要的一切，但价格不..",
+            "timestamp": "2025-08-17T08: 07: 00Z"
+        }
+    ]
+}

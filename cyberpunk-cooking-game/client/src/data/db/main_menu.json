@@ -1,0 +1,91 @@
+{
+    "playerBase": {
+        "level": 42,
+        "exp": 8750,
+        "maxExp": 10000,
+        "quantumCoins": 156789,
+        "awakeningLevel": 73,
+        "neuralCapacity": 94.2,
+        "dataIntegrity": 98.7
+    },
+    "playerStats": {
+        "name": "觉醒传说",
+        "title": "量子配送大师",
+        "faction": "数据商人联盟",
+        "guild": "觉醒者联盟",
+        "guild_rank": "长老",
+        "reputation": 9847,
+        "total_distance": 12847,
+        "perfect_deliveries": 1247,
+        "combat_victories": 892,
+        "playtime_hours": 387,
+        "deliveries_completed": 2847,
+        "rare_items_found": 234,
+        "secrets_discovered": 89,
+        "achievements_unlocked": 156,
+        "mentor_points": 4567,
+        "student_count": 23,
+        "legendary_status": true
+    },
+    "quickStats": [
+        {
+            "label": "今日配送",
+            "value": "23",
+            "change": "+5",
+            "color": "text-cyan-400"
+        },
+        {
+            "label": "连胜记录",
+            "value": "15",
+            "change": "+2",
+            "color": "text-green-400"
+        },
+        {
+            "label": "觉醒进度",
+            "value": "73%",
+            "change": "+1%",
+            "color": "text-purple-400"
+        },
+        {
+            "label": "量子能量",
+            "value": "892",
+            "change": "+47",
+            "color": "text-yellow-400"
+        },
+        {
+            "label": "声望等级",
+            "value": "S+",
+            "change": "稳定",
+            "color": "text-orange-400"
+        },
+        {
+            "label": "神经同步",
+            "value": "98.7%",
+            "change": "+1.2%",
+            "color": "text-blue-400"
+        }
+    ],
+    "gameNews": [
+        {
+            "id": 1,
+            "title": "量子风暴警报：第七区域异常活动",
+            "category": "紧急通知",
+            "priority": "紧急",
+            "timestamp": "2077.08.17 15:42",
+            "content": "检测到第七区域出现大规模量子风暴，所有配送员请避开该区域。预计持续时间：6-8小时。",
+            "safety_recommendations": [
+                "立即撤离第七区域",
+                "启用量子护盾防护",
+                "监控辐射水平"
+            ]
+        },
+        {
+            "id": 2,
+            "title": "新菜谱解锁：量子拉面2.0",
+            "category": "系统更新",
+            "priority": "更新",
+            "timestamp": "2077.08.17 14:15",
+            "content": "全新的量子拉面配方已添加到菜谱库。使用纳米调料和量子汤底，提升配送效率5%。"
+        }
+    ]
+}

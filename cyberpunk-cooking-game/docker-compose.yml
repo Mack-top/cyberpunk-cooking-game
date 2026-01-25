@@ -1,0 +1,21 @@
+services:
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: cyberpunk-cooking-server:latest
+    ports:
+      - "9001:9001"
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: ./client/Dockerfile
+    image: cyberpunk-cooking-client:latest
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+    

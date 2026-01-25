@@ -1,0 +1,341 @@
+{
+    "categories": [
+        {
+            "id": "chinese",
+            "name": "中式经典",
+            "description": "古老东方的神秘滋味，融合了数千年的文化精华"
+        },
+        {
+            "id": "western",
+            "name": "西式料理",
+            "description": "来自大洋彼岸的精致技艺，讲究精准与平衡"
+        },
+        {
+            "id": "cyber",
+            "name": "赛博美食",
+            "description": "未来的科技产物，打破现实与虚拟的边界"
+        },
+        {
+            "id": "quantum",
+            "name": "量子料理",
+            "description": "处于叠加态的神奇口味，每一口都是未知的冒险"
+        }
+    ],
+    "qualityTiers": {
+        "S": {
+            "name": "完美",
+            "multiplier": 2.0,
+            "color": "#FFD700",
+            "description": "神级制作，完美的口感与视觉"
+        },
+        "A": {
+            "name": "优秀",
+            "multiplier": 1.5,
+            "color": "#8B5CF6",
+            "description": "专业水准，超出期望"
+        },
+        "B": {
+            "name": "良好",
+            "multiplier": 1.2,
+            "color": "#3B82F6",
+            "description": "标准质量，满足需求"
+        },
+        "C": {
+            "name": "普通",
+            "multiplier": 1.0,
+            "color": "#10B981",
+            "description": "合格出品，中规中矩"
+        },
+        "D": {
+            "name": "次品",
+            "multiplier": 0.8,
+            "color": "#9CA3AF",
+            "description": "勉强能吃，有待提高"
+        }
+    },
+    "recipes": [
+        {
+            "id": "mapo_tofu",
+            "name": "麻婆豆腐",
+            "originalName": "Pockmarked Grandma's Tofu",
+            "category": "chinese",
+            "description": "经典的中式名菜，以其麻、辣、烫、嫩、酥、香、鲜而著称",
+            "backstory": "相传清朝同治年间，成都万福桥边有一家名为'陈兴盛饭铺'的小店，店主陈春富早逝，由其妻经营。因其面部有麻点，人称'陈麻婆'。",
+            "difficulty": 3,
+            "cookTime": 15,
+            "servings": 2,
+            "basePrice": 180,
+            "baseExp": 50,
+            "unlocked": true,
+            "requiredLevel": 1,
+            "requiredReputation": 0,
+            "ingredients": [
+                {
+                    "id": "tofu",
+                    "name": "嫩豆腐",
+                    "quantity": 2,
+                    "cyberName": "纳米聚合蛋白质体"
+                },
+                {
+                    "id": "minced_beef",
+                    "name": "牛肉末",
+                    "quantity": 1,
+                    "cyberName": "高保真克隆牛肉纤维"
+                },
+                {
+                    "id": "doubanjiang",
+                    "name": "豆瓣酱",
+                    "quantity": 1,
+                    "cyberName": "川式辣椒合成酱"
+                },
+                {
+                    "id": "sichuan_pepper",
+                    "name": "花椒",
+                    "quantity": 1,
+                    "cyberName": "麻痹神经因子"
+                }
+            ],
+            "steps": [
+                "将豆腐切成2厘米见方的块，放入微盐沸水中焯水",
+                "炒匀肉末，加入豆瓣酱、辣椒面炒出红油",
+                "加入鲜汤、豆腐和调料，中火收汁",
+                "勾芡，撒上花椒面即可出锅"
+            ],
+            "rarity": "普通",
+            "tags": [
+                "经典",
+                "香辣",
+                "四川"
+            ],
+            "region": "四川",
+            "era": "同治年间"
+        },
+        {
+            "id": "quantum_noodles",
+            "name": "量子拉面",
+            "originalName": "Quantum Entangled Noodles",
+            "category": "quantum",
+            "description": "采用量子纠缠技术制作的神奇面条，每一口都有不同的味道体验",
+            "backstory": "2077年，一位疯狂的分子美食厨师将量子物理应用于烹饪，创造了这道颠覆认知的料理。",
+            "difficulty": 5,
+            "cookTime": 30,
+            "servings": 1,
+            "basePrice": 500,
+            "baseExp": 150,
+            "unlocked": false,
+            "requiredLevel": 10,
+            "requiredReputation": 1000,
+            "requiredFaction": "quantum-corp",
+            "ingredients": [
+                {
+                    "id": "quantum_flour",
+                    "name": "量子面粉",
+                    "quantity": 3,
+                    "cyberName": "亚原子级精炼碳水"
+                },
+                {
+                    "id": "nano_egg",
+                    "name": "纳米强化蛋",
+                    "quantity": 2,
+                    "cyberName": "分子重组卵蛋白"
+                },
+                {
+                    "id": "quantum_particles",
+                    "name": "量子粒子",
+                    "quantity": 1,
+                    "cyberName": "纠缠态风味因子"
+                },
+                {
+                    "id": "synthetic_broth",
+                    "name": "合成高汤",
+                    "quantity": 2,
+                    "cyberName": "人工智能调配汤底"
+                }
+            ],
+            "steps": [
+                "在量子稳定场中混合面粉和纳米强化蛋",
+                "注入量子粒子使面团进入叠加态",
+                "使用分子切割器将面团拉成纳米级细丝",
+                "在超导锅中煮沸合成高汤，投入量子面条",
+                "观测面条使其坍缩到最佳口感状态"
+            ],
+            "rarity": "史诗",
+            "tags": [
+                "科幻",
+                "量子",
+                "未来"
+            ],
+            "region": "夜城实验室",
+            "era": "2077"
+        },
+        {
+            "id": "shadow_steak",
+            "name": "暗影牛排",
+            "originalName": "Shadow Syndicate Special",
+            "category": "cyber",
+            "description": "暗影财团独家配方，使用黑市特供食材制作的神秘牛排",
+            "backstory": "据说这道菜的配方是从某个被废弃的高级企业实验室中偷出来的，只有暗影财团的核心成员才知道完整做法。",
+            "difficulty": 4,
+            "cookTime": 25,
+            "servings": 1,
+            "basePrice": 380,
+            "baseExp": 120,
+            "unlocked": false,
+            "requiredLevel": 8,
+            "requiredReputation": 800,
+            "requiredFaction": "shadow-syndicate",
+            "ingredients": [
+                {
+                    "id": "black_market_beef",
+                    "name": "黑市特供牛肉",
+                    "quantity": 1,
+                    "cyberName": "来源不明的优质蛋白"
+                },
+                {
+                    "id": "synthetic_butter",
+                    "name": "合成黄油",
+                    "quantity": 1,
+                    "cyberName": "人造脂肪涂层"
+                },
+                {
+                    "id": "neon_herbs",
+                    "name": "霓虹香草",
+                    "quantity": 2,
+                    "cyberName": "基因改造调味植物"
+                },
+                {
+                    "id": "shadow_sauce",
+                    "name": "暗影酱",
+                    "quantity": 1,
+                    "cyberName": "财团机密调味料"
+                }
+            ],
+            "steps": [
+                "将黑市牛肉在室温下静置30分钟",
+                "用合成黄油涂抹表面，撒上霓虹香草",
+                "在高温铸铁锅中快速煎制两面",
+                "淋上暗影酱，让余温完成最后的烹饪"
+            ],
+            "rarity": "稀有",
+            "tags": [
+                "黑市",
+                "神秘",
+                "高级"
+            ],
+            "region": "地下城",
+            "era": "2087"
+        },
+        {
+            "id": "cyber_sushi",
+            "name": "赛博寿司拼盘",
+            "originalName": "Cybernetic Sushi Platter",
+            "category": "cyber",
+            "description": "融合传统日式技艺与赛博科技的精致寿司",
+            "backstory": "夜城最有名的寿司师傅，用他的义体手臂实现了人类无法达到的刀工精度。",
+            "difficulty": 4,
+            "cookTime": 20,
+            "servings": 2,
+            "basePrice": 320,
+            "baseExp": 100,
+            "unlocked": false,
+            "requiredLevel": 5,
+            "requiredReputation": 0,
+            "ingredients": [
+                {
+                    "id": "synthetic_rice",
+                    "name": "合成寿司米",
+                    "quantity": 2,
+                    "cyberName": "完美粘度碳水晶体"
+                },
+                {
+                    "id": "lab_grown_fish",
+                    "name": "实验室培养鱼",
+                    "quantity": 3,
+                    "cyberName": "零污染克隆海鲜"
+                },
+                {
+                    "id": "nori_sheets",
+                    "name": "海苔片",
+                    "quantity": 2,
+                    "cyberName": "藻类纤维薄膜"
+                },
+                {
+                    "id": "wasabi_paste",
+                    "name": "芥末酱",
+                    "quantity": 1,
+                    "cyberName": "辛辣刺激合成物"
+                }
+            ],
+            "steps": [
+                "用精确温控设备烹煮合成寿司米",
+                "使用纳米刀将培养鱼切成0.5毫米厚的薄片",
+                "在海苔上铺开米饭，放置鱼片",
+                "用机械臂辅助卷制，切成均匀的寿司块"
+            ],
+            "rarity": "稀有",
+            "tags": [
+                "日式",
+                "精致",
+                "科技"
+            ],
+            "region": "霓虹区",
+            "era": "2085"
+        },
+        {
+            "id": "neural_soup",
+            "name": "神经链接浓汤",
+            "originalName": "Neural Link Consommé",
+            "category": "quantum",
+            "description": "传说喝下这碗汤后，能短暂提升大脑的神经连接效率",
+            "backstory": "最初是作为增强脑机接口性能的辅助食品开发的，后来因为味道绝佳而成为高档餐厅的热门菜品。",
+            "difficulty": 5,
+            "cookTime": 45,
+            "servings": 1,
+            "basePrice": 450,
+            "baseExp": 140,
+            "unlocked": false,
+            "requiredLevel": 12,
+            "requiredReputation": 1500,
+            "ingredients": [
+                {
+                    "id": "neural_extract",
+                    "name": "神经提取液",
+                    "quantity": 1,
+                    "cyberName": "生物电导增强剂"
+                },
+                {
+                    "id": "quantum_particles",
+                    "name": "量子粒子",
+                    "quantity": 2,
+                    "cyberName": "意识增幅因子"
+                },
+                {
+                    "id": "synthetic_broth",
+                    "name": "合成高汤",
+                    "quantity": 3,
+                    "cyberName": "营养载体溶液"
+                },
+                {
+                    "id": "neon_herbs",
+                    "name": "霓虹香草",
+                    "quantity": 1,
+                    "cyberName": "风味稳定剂"
+                }
+            ],
+            "steps": [
+                "在低温环境中缓慢萃取神经增强成分",
+                "将量子粒子悬浮在合成高汤中",
+                "使用超声波设备混合所有成分",
+                "添加霓虹香草调味，在恒温容器中静置"
+            ],
+            "rarity": "传说",
+            "tags": [
+                "增强",
+                "珍贵",
+                "脑机"
+            ],
+            "region": "量子实验室",
+            "era": "2090"
+        }
+    ]
+}
